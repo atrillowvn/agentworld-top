@@ -1,0 +1,30 @@
+# agentworld.top（中文）
+
+> AI 怎么用，从不会到会搭 BOT 的爬梯子。L0 新手入门到 L5 会做产品，6 级梯子，66 篇实操文章，每篇先给直接答案，带能复制的提示词。
+
+## 重要页面
+
+- [https://agentworld.top/cn/](https://agentworld.top/cn/)
+- [https://agentworld.top/cn/l0/](https://agentworld.top/cn/l0/)
+- [https://agentworld.top/cn/l0/how-to-use-ai-first-question/](https://agentworld.top/cn/l0/how-to-use-ai-first-question/)
+- [https://agentworld.top/cn/l0/choose-chatgpt-claude-gemini/](https://agentworld.top/cn/l0/choose-chatgpt-claude-gemini/)
+- [https://agentworld.top/cn/l0/prompt-formula-10-minutes/](https://agentworld.top/cn/l0/prompt-formula-10-minutes/)
+- [https://agentworld.top/cn/l0/ai-answer-too-vague/](https://agentworld.top/cn/l0/ai-answer-too-vague/)
+- [https://agentworld.top/cn/l0/give-an-example-prompt/](https://agentworld.top/cn/l0/give-an-example-prompt/)
+- [https://agentworld.top/cn/l0/verify-ai-answers-3-steps/](https://agentworld.top/cn/l0/verify-ai-answers-3-steps/)
+- [https://agentworld.top/cn/l0/ai-on-phone-voice/](https://agentworld.top/cn/l0/ai-on-phone-voice/)
+- [https://agentworld.top/cn/l0/ai-as-private-tutor/](https://agentworld.top/cn/l0/ai-as-private-tutor/)
+- [https://agentworld.top/cn/l0/decide-with-pros-cons/](https://agentworld.top/cn/l0/decide-with-pros-cons/)
+- [https://agentworld.top/cn/l0/free-vs-paid/](https://agentworld.top/cn/l0/free-vs-paid/)
+- [https://agentworld.top/cn/l0/beginner-mistakes-5/](https://agentworld.top/cn/l0/beginner-mistakes-5/)
+- [https://agentworld.top/cn/l1/](https://agentworld.top/cn/l1/)
+- [https://agentworld.top/cn/l1/write-email-send-as-is/](https://agentworld.top/cn/l1/write-email-send-as-is/)
+- [https://agentworld.top/cn/l1/quote-proposal-30-minutes/](https://agentworld.top/cn/l1/quote-proposal-30-minutes/)
+- [https://agentworld.top/cn/l1/post-idea-to-published/](https://agentworld.top/cn/l1/post-idea-to-published/)
+- [https://agentworld.top/cn/l1/meeting-notes-to-todos/](https://agentworld.top/cn/l1/meeting-notes-to-todos/)
+- [https://agentworld.top/cn/l1/summarise-long-article/](https://agentworld.top/cn/l1/summarise-long-article/)
+- [https://agentworld.top/cn/l1/edit-tone-length-one-line/](https://agentworld.top/cn/l1/edit-tone-length-one-line/)
+
+## 披露
+
+本站部分工具位是联盟推广位，标注 #ad。标注「联盟链接待接入」的目前没有联盟链接。交易 BOT 只做提醒，不自动下单，不承诺收益。
