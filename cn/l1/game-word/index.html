@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>词语大冒险——L1 词语游戏（能玩，也能自己搭）| agentworld.top</title><meta name="description" content="能在浏览器里直接玩的词语游戏：猜意思、选对句子、得分——然后照着步骤，自己把这个游戏搭出来。"><link rel="canonical" href="https://agentworld.top/cn/l1/game-word/"><link rel="alternate" hreflang="en" href="https://agentworld.top/l1/game-word/"><link rel="alternate" hreflang="zh-CN" href="https://agentworld.top/cn/l1/game-word/"><link rel="alternate" hreflang="x-default" href="https://agentworld.top/l1/game-word/"><meta property="og:type" content="website"><meta property="og:title" content="词语大冒险——L1 词语游戏（能玩，也能自己搭）| agentworld.top"><meta property="og:description" content="能在浏览器里直接玩的词语游戏：猜意思、选对句子、得分——然后照着步骤，自己把这个游戏搭出来。"><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;color:#14201a;background:#f2f5f1}
+a{color:#0c5c3f}header{background:#0e1a14;color:#eef5ee;padding:14px 0}header .w,main,footer .w{max-width:860px;margin:0 auto;padding:0 18px}
+header a{color:#eef5ee;text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+nav .brand{font-weight:800;font-size:18px;margin-right:8px}nav .lang{margin-left:auto;font-weight:700}
+nav .lang a{border:1px solid #35a874;border-radius:999px;padding:3px 10px}nav .lang a.on{background:#e8ff47;color:#14201a;border-color:#e8ff47}
+main{padding:28px 18px 60px}.card{background:#fff;border:1px solid #d7e0d3;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 6px 20px rgba(20,32,26,.06)}
+h1{font-size:30px;line-height:1.25;margin:6px 0 10px}h2{font-size:22px;margin:26px 0 8px}h3{font-size:18px;margin:18px 0 6px}
+.pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
+.pain-grid a{display:block;background:#fff;border:1px solid #d7e0d3;border-radius:14px;padding:14px;text-decoration:none;color:#14201a}
+.pain-grid a b{display:block;font-size:16px;margin-bottom:4px}.pain-grid a span{color:#54655a;font-size:14px}
+.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.levels a{display:block;background:#fff;border:1px solid #d7e0d3;border-radius:14px;padding:14px;text-decoration:none;color:#14201a}
+pre{background:#0e1a14;color:#e8ff47;border-radius:12px;padding:14px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:14px}
+.copy{float:right;background:#e8ff47;border:0;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer}
+.warn{background:#fff6d6;border:1px solid #e8d488;border-radius:12px;padding:14px;margin:14px 0}
+.disc{font-size:13px;color:#54655a;border-top:1px solid #d7e0d3;padding-top:10px;margin-top:22px}
+.crumb{font-size:14px;color:#54655a}.crumb a{color:#54655a}
+ul,ol{padding-left:22px}li{margin:4px 0}footer{background:#0e1a14;color:#a9bcae;padding:22px 0;font-size:14px}
+footer a{color:#eef5ee}.quiz button{display:block;width:100%;text-align:left;background:#fff;border:1px solid #d7e0d3;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;font-size:15px}
+#rp{position:fixed;top:0;left:0;height:4px;background:#35a874;width:0;z-index:9999}
+.readtime,.progress{font-size:14px;color:#54655a}
+.nextbox{background:#0e1a14;color:#eef5ee;border-radius:16px;padding:18px;margin:24px 0}
+.nextbox a{color:#e8ff47;font-weight:700;text-decoration:none;font-size:17px}
+.nextbox .back{font-size:14px}.nextbox .back a{color:#a9bcae;font-weight:400}
+.comic{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.panel{background:#fff;border:1px solid #d7e0d3;border-radius:14px;padding:10px}
+.panel svg{width:100%;height:auto;display:block}
+.bubble{background:#eef7f0;border:1px solid #bcd8c6;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:14px}
+.tryit{background:#fffbe8;border:1px solid #e8d488;border-radius:12px;padding:14px;margin:14px 0}
+.game button{display:block;width:100%;text-align:left;background:#fff;border:1px solid #d7e0d3;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;font-size:15px}
+.game button:disabled{cursor:default;opacity:.75}
+.featured{background:#eef7f0;border:1px solid #bcd8c6;border-radius:14px;padding:14px;margin:14px 0}
+@media(max-width:640px){.pain-grid,.levels{grid-template-columns:1fr}h1{font-size:25px}main{padding:20px 14px 48px}.comic{grid-template-columns:1fr}}</style></head><body><header><div class="w"><nav><a class="brand" href="../../../cn/index.html">AI 怎么用</a><a href="../../../cn/l0/index.html">L0 · 幼儿园</a><a href="../../../cn/l1/index.html">L1 · 小学</a><a href="../../../cn/l2/index.html">L2 · 初中</a><a href="../../../cn/l3/index.html">L3 · 高中</a><a href="../../../cn/l4/index.html">L4 · 大学</a><a href="../../../cn/l5/index.html">L5 · 社会 / 未来研究</a><span class="lang"><a href="../../../l1/game-word/index.html">EN</a> <a class="on" href="#">中文</a></span></nav></div></header><main><p class="crumb"><a href="../../index.html">首页</a> / <a href="../index.html">L1 · 小学</a> / 词语游戏</p>
+<h1>词语大冒险——L1 词语游戏</h1>
+<p class="progress">L1 · 小学 · 游戏 1 / 共 3 个 · 约 5–10 分钟 · 不用登录，不用安装</p>
+<p>6 个词，每个词 2 道题，答对一题得 10 分。不用登录，不用安装，大约 5–10 分钟。游戏给你一个词，你先猜意思，再选出用对这个词的句子。</p>
+<div class="card game" id="game"></div>
+<script>
+var WORDS = [["勇敢", "不怕困难，敢于去做", ["跑得最快的人", "从来不说话的人"], "她勇敢地站出来为朋友说话。", ["他很勇敢，整天躲在床底下。", "这个勇敢的蛋糕吃起来很甜。"]], ["好奇", "很想知道、很想了解", ["很累、很想睡觉", "很生气、很大声"], "好奇的孩子问，天空为什么是蓝色的。", ["好奇的孩子一个问题也不肯问。", "她很好奇，于是把书合上了。"]], ["耐心", "能安静地等待，不着急、不生气", ["总是匆匆忙忙", "跑步特别快"], "有耐心的园丁等着种子发芽。", ["有耐心的园丁每小时把种子拔出来看一次。", "他很有耐心，于是对着时钟大喊。"]], ["旅行", "到远处去游玩、走走看看", ["房子里的一间小屋子", "一种好吃的东西"], "他们翻过群山的旅行走了三天。", ["她把旅行放进了冰箱。", "这趟旅行吃起来像巧克力。"]], ["发明", "第一次做出新的东西", ["故意把东西弄坏", "照抄别人的东西"], "她想发明一个会浇花的机器人。", ["他发明了藏作业的新办法。", "他们发明了弄丢钥匙的新办法。"]], ["惊奇", "又惊讶又喜欢的感觉；带着好奇去想一件事", ["觉得很无聊", "一种很大的声音"], "我们惊奇地望着满天星星。", ["我们惊奇地望着星星，马上就睡着了。", "这份惊奇太重了，搬不动。"]]];
+var UI = {"intro": "6 个词，每个词 2 道题，答对一题得 10 分。不用登录，不用安装，大约 5–10 分钟。游戏给你一个词，你先猜意思，再选出用对这个词的句子。", "q_mean": "“{w}” 是什么意思？", "q_sent": "哪一句正确地用了“{w}”？", "correct": "答对了！+10 分。", "wrong": "差一点。正确答案是：", "next": "下一题 →", "finish": "看结果", "score": "你的得分：{s} / 120", "learned": "你学到了什么：你练了读词、从选项里猜意思、再检查哪个句子真的用对了——这 3 步，和你问 AI 任何问题时用的 3 步是一样的。本轮词语：{words}。", "again": "再玩一次", "round": "第 {i} 个词，共 6 个"};
+var qi = 0, score = 0, phase = 0;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function questions(){
+  var qs = [];
+  WORDS.forEach(function(w){
+    qs.push({w:w[0], q:UI.q_mean.replace('{w}',w[0]), opts:shuffle([w[1],w[2][0],w[2][1]]), ans:w[1]});
+    qs.push({w:w[0], q:UI.q_sent.replace('{w}',w[0]), opts:shuffle([w[3],w[4][0],w[4][1]]), ans:w[3]});
+  });
+  return qs;
+}
+var QS = questions();
+function render(){
+  var box = document.getElementById('game');
+  if(qi >= QS.length){
+    var words = WORDS.map(function(w){return w[0];}).join('、');
+    box.innerHTML = '<h3>'+UI.score.replace('{s}',score)+'</h3><p>'+UI.learned.replace('{words}',words)+'</p><button onclick="restart()">'+UI.again+'</button>';
+    return;
+  }
+  var q = QS[qi];
+  var wordNo = Math.floor(qi/2)+1;
+  var h = '<p class="progress">'+UI.round.replace('{i}',wordNo)+' · Score: '+score+'</p><p><b>'+q.q+'</b></p>';
+  q.opts.forEach(function(o,i){
+    h += '<button onclick="answer('+i+')">'+o+'</button>';
+  });
+  h += '<p id="fb"></p>';
+  box.innerHTML = h;
+}
+function answer(i){
+  var q = QS[qi];
+  var fb = document.getElementById('fb');
+  var btns = document.querySelectorAll('#game button');
+  btns.forEach(function(b){b.disabled = true;});
+  if(q.opts[i] === q.ans){ score += 10; fb.textContent = UI.correct; }
+  else { fb.textContent = UI.wrong + q.ans; }
+  var last = (qi === QS.length-1);
+  fb.innerHTML += ' <button onclick="nextq()">'+(last?UI.finish:UI.next)+'</button>';
+}
+function nextq(){ qi++; render(); }
+function restart(){ qi = 0; score = 0; QS = questions(); render(); }
+render();
+</script>
+<div class="tryit"><h2>想换新词？问 AI</h2><p>玩完一轮了？让 AI 给你 6 个新词，再玩一次：</p>
+<button class="copy" onclick="copyText('try2',this)">复制</button><pre id="try2">给我 6 个适合 7 岁孩子的新词语，每个词写出意思和一个例句，主题是自然和动物。每个词再给 2 个错误的意思，我可以拿来当干扰选项。</pre></div>
+<h2>自己搭这个游戏（可复现教程）</h2>
+<p><b>你要做出来的东西：</b>就是上面这个词语游戏——页面上出现一个词，先问是什么意思，再问哪个句子用对了，最后给总分。</p>
+<div class="card"><svg viewBox="0 0 320 170" role="img" aria-label="What the finished game looks like"><rect width="320" height="170" fill="#fff" stroke="#14201a" stroke-width="2" rx="10"/><text x="20" y="30" font-size="15" font-weight="bold" fill="#14201a">Word 1 of 6 · Score: 20</text><text x="20" y="58" font-size="14" fill="#14201a">What does "brave" mean?</text><rect x="20" y="70" width="280" height="24" rx="6" fill="#eef7f0" stroke="#35a874" stroke-width="2"/><text x="30" y="87" font-size="12" fill="#14201a">not afraid to do something hard or scary</text><rect x="20" y="100" width="280" height="24" rx="6" fill="#fff" stroke="#d7e0d3"/><text x="30" y="117" font-size="12" fill="#54655a">always the fastest runner</text><rect x="20" y="130" width="280" height="24" rx="6" fill="#fff" stroke="#d7e0d3"/><text x="30" y="147" font-size="12" fill="#54655a">someone who never speaks</text></svg><p><b>做对了长什么样：</b>上面一个词，下面三个答案按钮，角落里是分数。点一个答案，马上告诉你对不对。</p></div>
+<h3>开始前要准备什么</h3>
+<ul><li>一个浏览器（任意，2026-12-28 在 Chrome 里测过）</li><li>一个免费 AI 聊天账号（ChatGPT、Claude 或 Gemini，免费版就够）</li><li>一个文本编辑器（Windows 记事本、Mac 文本编辑）和 30 分钟</li><li>费用：0 元。不用账号，不用服务器，不用安装。</li></ul>
+<h3>一步一步做</h3>
+<ol>
+<li><b>让 AI 帮你搭。</b>把下面这段提示词复制进 AI 聊天框，发出去。<br><button class="copy" onclick="copyText('bp1',this)">复制</button><pre id="bp1">帮我做一个词语问答游戏，只要一个 HTML 文件。6 个词。每个词出 2 道题：（1）这个词是什么意思——3 个选项，1 个正确；（2）哪个句子正确地用了这个词——3 个选项，1 个正确。答对一题 10 分，显示分数，最后显示总分和一行"你学到了什么"。词语：勇敢、好奇、耐心、旅行、发明、惊奇。CSS 和 JavaScript 都放在同一个文件里。不用登录，不用外部文件。</pre><p><b>做完这步应该看到：</b>AI 回你一个 HTML 文件，或一段代码。它应该说有 6 个词、12 道题。</p></li>
+<li><b>保存文件。</b>保存成桌面上的 <code>game.html</code>。<p><b>做完这步应该看到：</b>一个叫 <code>game.html</code> 的文件，大约 5–15 KB。</p></li>
+<li><b>打开它。</b>双击 <code>game.html</code>，浏览器里打开。<p><b>做完这步应该看到：</b>第一个词和三个答案按钮，不是空白页。</p></li>
+<li><b>玩完整整一轮。</b>12 道题全部答完。<p><b>做完这步应该看到：</b>最后得分（满分 120）和一行"你学到了什么"。</p></li>
+<li><b>换词。</b>问 AI："把 6 个词换成关于动物的词，格式不变。"保存，再打开。<p><b>做完这步应该看到：</b>同一个游戏，换了新词。</p></li>
+</ol>
+<h3>验证清单</h3>
+<ul><li>打开 <code>game.html</code>——出现第一道题，不是空白页。</li><li>点一个错误答案——显示正确答案，分数不涨。</li><li>点一个正确答案——显示"答对了！+10 分"，分数涨 10 分。</li><li>答完 12 道题——最后显示总分（满分 120）和本轮词语。</li><li>点"再玩一次"——新一轮从 0 分开始。</li></ul>
+<h3>常见错误（2026-12-28 搭本页时真实遇到）</h3>
+<ul><li><b>空白页，什么都不显示。</b>JavaScript 有语法错误，通常是少了一个 <code>}</code> 或引号没闭合。解决办法：问 AI"页面是空白的，找出 JavaScript 错误，给我修好的文件"。按 F12 → Console 能看到报错行号。</li><li><b>点了按钮没反应。</b>脚本在游戏框出现之前就运行了。解决办法：<code>&lt;script&gt;</code> 必须写在 <code>&lt;div id="game"&gt;</code> 后面，或者让代码等页面加载完再运行。</li><li><b>分数一直不涨。</b>分数变量每道题都被重置了，或者答案比较比错了东西。解决办法：分数变量要放在题目函数外面，比较时要拿点的选项和存好的正确答案比。</li><li><b>AI 给了三个分开的文件。</b>它把 HTML、CSS、JavaScript 拆开了。解决办法：回一句"都放在一个 HTML 文件里，CSS 用 &lt;style&gt;，JavaScript 用 &lt;script&gt;"。</li></ul>
+<p><b>测试日期：2026-12-28</b>，普通浏览器直接打开测过，不用服务器、不用安装。每月复测一次；如果哪一步失效，本教程会标"待更新"。</p>
+<p><b>下一步：</b><a href="../write-email-send-as-is/">L1 第 1 篇：写一封能直接发的邮件</a> · <a href="../">回到 L1 · 小学</a></p>
+<p class="disc">#ad — 联盟披露：本站部分工具位是联盟推广位。如果你通过联盟链接购买，我们可能获得佣金，你的价格不变。标注「联盟链接待接入」的工具位目前没有联盟链接，不产生佣金。</p>
+<script>function copyText(id,btn){var t=document.getElementById(id);if(navigator.clipboard){navigator.clipboard.writeText(t.innerText);btn.textContent='已复制';}}</script></main><footer><div class="w"><a href="../../../cn/about/index.html">关于</a> · <a href="../../../cn/contact/index.html">联系</a> · <a href="../../../cn/disclosure/index.html">联盟披露</a><br>本站部分工具位是联盟推广位，标注 #ad 或「联盟链接待接入」。交易 BOT 只做提醒，不自动下单，不承诺收益。<br>© 2026 agentworld.top · 内容截至 2026-12-28，Agent 类内容每月复查。</div></footer><div id="rp"></div><script>window.addEventListener("scroll",function(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;document.getElementById("rp").style.width=(m>0?h.scrollTop/m*100:0)+"%";});</script></body></html>
