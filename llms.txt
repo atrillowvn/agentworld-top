@@ -1,17 +1,30 @@
 # agentworld.top
 
-> AI 怎么用，从不会到会搭 BOT 的爬梯子。L0 新手入门到 L5 会做产品，6 级梯子，66 篇实操文章，每篇先给直接答案，带能复制的提示词/命令。
+> How to use AI, from your first question to building a BOT. L0 Beginner to L5 Build a Product: 6 levels, 66 practical articles. Every article starts with a direct answer and a copyable prompt.
 
 ## Important pages
 
-- [Home](https://agentworld.top/): AI 不会用？先测你在哪一级，30 秒自测
-- [L0 新手入门](https://agentworld.top/#L0): AI 怎么用，10 分钟第一个有用答案
-- [L1 会用聊天](https://agentworld.top/#L1): 让 AI 干活，交邮件/报价/帖子
-- [L2 会用 Agent](https://agentworld.top/#L2): Claude Code / Codex / Gemini CLI / Antigravity / Grok Build
-- [L3 会搭工作流](https://agentworld.top/#L3): n8n / Zapier / Make
-- [L4 会搭 BOT](https://agentworld.top/#L4): 客服 BOT / 内容 BOT / 提醒 BOT，交易 BOT 只做提醒、不自动下单
-- [L5 会做产品](https://agentworld.top/#L5): MVP、定价、找第一个客户
+- [https://agentworld.top/](https://agentworld.top/)
+- [https://agentworld.top/l0/](https://agentworld.top/l0/)
+- [https://agentworld.top/l0/how-to-use-ai-first-question/](https://agentworld.top/l0/how-to-use-ai-first-question/)
+- [https://agentworld.top/l0/choose-chatgpt-claude-gemini/](https://agentworld.top/l0/choose-chatgpt-claude-gemini/)
+- [https://agentworld.top/l0/prompt-formula-10-minutes/](https://agentworld.top/l0/prompt-formula-10-minutes/)
+- [https://agentworld.top/l0/ai-answer-too-vague/](https://agentworld.top/l0/ai-answer-too-vague/)
+- [https://agentworld.top/l0/give-an-example-prompt/](https://agentworld.top/l0/give-an-example-prompt/)
+- [https://agentworld.top/l0/verify-ai-answers-3-steps/](https://agentworld.top/l0/verify-ai-answers-3-steps/)
+- [https://agentworld.top/l0/ai-on-phone-voice/](https://agentworld.top/l0/ai-on-phone-voice/)
+- [https://agentworld.top/l0/ai-as-private-tutor/](https://agentworld.top/l0/ai-as-private-tutor/)
+- [https://agentworld.top/l0/decide-with-pros-cons/](https://agentworld.top/l0/decide-with-pros-cons/)
+- [https://agentworld.top/l0/free-vs-paid/](https://agentworld.top/l0/free-vs-paid/)
+- [https://agentworld.top/l0/beginner-mistakes-5/](https://agentworld.top/l0/beginner-mistakes-5/)
+- [https://agentworld.top/l1/](https://agentworld.top/l1/)
+- [https://agentworld.top/l1/write-email-send-as-is/](https://agentworld.top/l1/write-email-send-as-is/)
+- [https://agentworld.top/l1/quote-proposal-30-minutes/](https://agentworld.top/l1/quote-proposal-30-minutes/)
+- [https://agentworld.top/l1/post-idea-to-published/](https://agentworld.top/l1/post-idea-to-published/)
+- [https://agentworld.top/l1/meeting-notes-to-todos/](https://agentworld.top/l1/meeting-notes-to-todos/)
+- [https://agentworld.top/l1/summarise-long-article/](https://agentworld.top/l1/summarise-long-article/)
+- [https://agentworld.top/l1/edit-tone-length-one-line/](https://agentworld.top/l1/edit-tone-length-one-line/)
 
 ## Disclosure
 
-This site contains affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. Affiliate links are marked as not yet connected until a real affiliate link replaces them.
+Some tool slots are affiliate placements, marked #ad. Slots marked 'affiliate link not yet connected' have no affiliate link yet. A trading BOT only sends alerts — it never places orders and this site never promises returns.
