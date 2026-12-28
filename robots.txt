@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://agentworld.top/sitemap.xml
+Sitemap: https://agentworld.top/sitemap-cn.xml
