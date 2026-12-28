@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AI 怎么用 · 从不会到会搭 BOT 的爬梯子（L0–L5）</title>
+<meta name="description" content="AI 不会用？先测你在哪一级。L0 新手入门到 L5 会做产品：6 级梯子、66 篇实操文章，每篇先给直接答案，带能复制的提示词和命令。先免费、后付费，不编造价格和评分。" />
+<meta name="robots" content="index,follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="AI 不会用？先测你在哪一级 · L0–L5 爬梯子" />
+<meta property="og:description" content="从第一句问什么，到会用 Agent、搭工作流、搭 BOT、做产品。30 秒自测，测完进对应级别。" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"AI 怎么用 L0-L5 梯子","itemListElement":[{"@type":"ListItem","position":1,"name":"L0 新手入门：AI 怎么用"},{"@type":"ListItem","position":2,"name":"L1 会用聊天：让 AI 干活"},{"@type":"ListItem","position":3,"name":"L2 会用 Agent"},{"@type":"ListItem","position":4,"name":"L3 会搭工作流"},{"@type":"ListItem","position":5,"name":"L4 会搭 BOT"},{"@type":"ListItem","position":6,"name":"L5 会做产品"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI 不会用，从哪一级开始？","acceptedAnswer":{"@type":"Answer","text":"先做首页 30 秒自测。完全没用过从 L0 开始，10 分钟做出第一个有用答案；会聊天但交不出活，从 L1 开始。"}},{"@type":"Question","name":"交易 BOT 会自动下单吗？","acceptedAnswer":{"@type":"Answer","text":"本站 L4 只教提醒型 BOT，不教自动下单，不承诺收益。交易有风险，决策和下单必须由人完成。"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#f2f5f1;--surface:#ffffff;--surface2:#e9efe6;--ink:#14201a;--muted:#54655a;
+    --line:#d7e0d3;--brand:#0c5c3f;--brand-ink:#ffffff;--accent:#e8ff47;--accent-ink:#14201a;
+    --warn-bg:#fff6d6;--warn-ink:#6b5410;--warn-line:#e8d488;
+    --dark:#0e1a14;--dark-ink:#eef5ee;--dark-muted:#a9bcae;--dark-line:#2a3d31;
+    --radius:18px;--shadow:0 10px 30px rgba(20,32,26,.08);
+    --l0:#3d8b5f;--l1:#1f7a6d;--l2:#1c6f9e;--l3:#5b5fc7;--l4:#9a4fa8;--l5:#c25e1e;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0b130e;--surface:#141f18;--surface2:#1a2a20;--ink:#eef5ee;--muted:#a9bcae;
+      --line:#2a3d31;--brand:#35a874;--brand-ink:#07130c;--accent:#e8ff47;--accent-ink:#14201a;
+      --warn-bg:#2e2a12;--warn-ink:#f0d98a;--warn-line:#5c5224;
+      --dark:#070f0a;--dark-ink:#eef5ee;--dark-muted:#a9bcae;--dark-line:#223528;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+  h1,h2,h3,h4{font-family:"Noto Serif SC","Songti SC",serif;line-height:1.25;margin:0}
+  a{color:var(--brand)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  [hidden]{display:none!important}
+  /* disclosure */
+  .disclosure{background:var(--warn-bg);color:var(--warn-ink);border-bottom:1px solid var(--warn-line);font-size:.85rem}
+  .disclosure .wrap{padding-top:10px;padding-bottom:10px;display:flex;gap:10px;align-items:flex-start}
+  .ad-tag{flex:none;background:var(--warn-ink);color:var(--warn-bg);font-weight:900;border-radius:6px;padding:1px 8px;font-size:.8rem;margin-top:2px}
+  /* nav */
+  nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .logo{font-family:"Noto Serif SC",serif;font-weight:900;font-size:1.12rem;display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+  .logo-mark{width:32px;height:32px;border-radius:9px;background:var(--brand);color:var(--accent);display:grid;place-items:center;font-size:.95rem;font-weight:900}
+  .sample-badge{font-size:.72rem;font-weight:700;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:2px 10px}
+  nav .links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+  nav .links a{color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:600;padding:8px 11px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+  nav .links a:hover{background:var(--surface2)}
+  nav .links a[aria-current="page"]{background:var(--brand);color:var(--brand-ink)}
+  a[href^="#"]{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  section[id],.quiz[id],header[id]{scroll-margin-top:92px}
+  @media(max-width:760px){section[id],.quiz[id],header[id]{scroll-margin-top:168px}}
+  nav .links a.lv{font-family:"JetBrains Mono",monospace;font-weight:700}
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:700;font-size:.95rem;text-decoration:none;border:1.5px solid var(--brand);cursor:pointer;font-family:inherit;min-height:44px;transition:transform .15s ease;background:transparent;color:var(--ink)}
+  .btn-primary{background:var(--brand);color:var(--brand-ink)}
+  .btn-accent{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .btn-ghost{border-color:var(--line)}
+  .btn:hover{transform:translateY(-1px)}
+  /* hero + quiz */
+  .hero{padding:48px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+  .hero h1{font-size:clamp(2.1rem,5.4vw,3.5rem);font-weight:900}
+  .hero h1 .hl{background:linear-gradient(transparent 62%,var(--accent) 62%);color:inherit}
+  @media (prefers-color-scheme:dark){.hero h1 .hl{background:linear-gradient(transparent 62%,rgba(232,255,71,.35) 62%)}}
+  .hero p.lead{color:var(--muted);font-size:1.05rem;margin:18px 0 22px;max-width:35em}
+  .hero-points{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px;font-size:.96rem}
+  .hero-points li{display:flex;gap:10px;align-items:flex-start}
+  .hero-points .tick{flex:none;width:22px;height:22px;border-radius:50%;background:var(--surface2);color:var(--brand);display:grid;place-items:center;font-size:.8rem;font-weight:900;margin-top:2px}
+  .hero-stats{display:flex;gap:28px;flex-wrap:wrap}
+  .hero-stats .num{font-family:"Noto Serif SC",serif;font-size:1.5rem;font-weight:900}
+  .hero-stats .lbl{color:var(--muted);font-size:.82rem}
+  .quiz{background:var(--dark);color:var(--dark-ink);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+  .quiz h2{font-size:1.25rem;font-weight:900}
+  .quiz .sub{color:var(--dark-muted);font-size:.88rem;margin:6px 0 18px}
+  .quiz-progress{display:flex;gap:6px;margin-bottom:18px}
+  .quiz-progress i{flex:1;height:6px;border-radius:999px;background:var(--dark-line)}
+  .quiz-progress i.done{background:var(--accent)}
+  .quiz-q{font-weight:700;font-size:1.02rem;margin:0 0 14px}
+  .quiz-opts{display:grid;gap:10px}
+  .quiz-opt{text-align:left;background:rgba(255,255,255,.04);color:var(--dark-ink);border:1.5px solid var(--dark-line);border-radius:14px;padding:13px 16px;font-family:inherit;font-size:.95rem;cursor:pointer;min-height:48px;transition:border-color .15s ease,background .15s ease}
+  .quiz-opt:hover{border-color:var(--accent);background:rgba(232,255,71,.07)}
+  .quiz-back{margin-top:14px;background:none;border:none;color:var(--dark-muted);font-family:inherit;font-size:.88rem;cursor:pointer;padding:6px 0}
+  .quiz-result .big{font-family:"JetBrains Mono",monospace;font-size:2.6rem;font-weight:700;color:var(--accent);line-height:1}
+  .quiz-result h3{font-size:1.3rem;margin:8px 0 8px}
+  .quiz-result p{color:var(--dark-muted);margin:0 0 18px;font-size:.95rem}
+  .quiz-result .row{display:flex;gap:10px;flex-wrap:wrap}
+  /* sections */
+  section{padding:42px 0}
+  .sec-head{margin-bottom:24px;max-width:46em}
+  .sec-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:900;margin-bottom:8px}
+  .sec-head p{color:var(--muted);margin:0}
+  /* pain chips */
+  .pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:860px){.pain-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.pain-grid{grid-template-columns:1fr}}
+  .pain{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;text-decoration:none;color:var(--ink);display:block;box-shadow:var(--shadow)}
+  .pain:hover{border-color:var(--brand)}
+  .pain q{font-family:"Noto Serif SC",serif;font-weight:800;font-size:1.02rem;quotes:"“" "”"}
+  .pain p{color:var(--muted);font-size:.9rem;margin:8px 0 12px}
+  .pain .go{font-weight:700;font-size:.9rem;color:var(--brand)}
+  /* ladder */
+  .ladder{display:grid;gap:14px}
+  .rung{display:grid;grid-template-columns:92px 1fr auto;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+  .rung:hover{border-color:var(--brand)}
+  @media(max-width:640px){.rung{grid-template-columns:64px 1fr}.rung .rung-cta{grid-column:1/-1}}
+  .rung-badge{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;color:#fff;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:1.5rem}
+  @media(max-width:640px){.rung-badge{width:56px;height:56px;font-size:1.15rem;border-radius:14px}}
+  .rung h3{font-size:1.22rem;margin-bottom:4px}
+  .rung .tagline{color:var(--muted);margin:0 0 10px;font-size:.95rem}
+  .rung-meta{display:flex;gap:8px;flex-wrap:wrap}
+  .meta-chip{font-size:.8rem;font-weight:700;background:var(--surface2);border-radius:999px;padding:3px 11px}
+  .rung-cta{font-weight:900;color:var(--brand);white-space:nowrap}
+  /* principles */
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:860px){.principles{grid-template-columns:1fr}}
+  .principle{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .principle h3{font-size:1.05rem;margin-bottom:6px}
+  .principle p{color:var(--muted);font-size:.93rem;margin:0}
+  /* level view */
+  .crumb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:18px}
+  .crumb a{font-weight:700;text-decoration:none}
+  .level-hero{border-radius:24px;padding:30px;color:#fff;margin-bottom:22px}
+  .level-hero .lv{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:1rem;opacity:.9}
+  .level-hero h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;margin:6px 0 8px}
+  .level-hero p{margin:0;max-width:42em;opacity:.94}
+  .level-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+  @media(max-width:860px){.level-cols{grid-template-columns:1fr}}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .panel h3{font-size:1.08rem;margin-bottom:10px}
+  .panel p{color:var(--muted);font-size:.94rem;margin:0}
+  .panel ul{margin:0;padding-left:1.15em;font-size:.94rem}
+  .panel li{margin:5px 0}
+  .panel.wide{margin-bottom:16px}
+  .article-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(max-width:760px){.article-list{grid-template-columns:1fr}}
+  .article-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface2);border-radius:14px;padding:15px 17px;text-decoration:none;color:var(--ink)}
+  .article-item:hover{outline:1.5px solid var(--brand)}
+  .article-item .no{flex:none;font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--brand);font-size:.9rem;padding-top:2px}
+  .article-item b{display:block;font-size:.98rem;line-height:1.45}
+  .article-item span{color:var(--muted);font-size:.86rem}
+  .plan-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .plan-list li{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:.95rem}
+  .plan-list li:first-child{border-top:none;padding-top:2px}
+  @media(max-width:520px){.plan-list li{grid-template-columns:76px 1fr}}
+  .plan-list .when{font-weight:900;color:var(--brand);white-space:nowrap}
+  .exam-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.95rem}
+  .exam-list li{display:flex;gap:11px;align-items:flex-start}
+  .exam-box{flex:none;width:21px;height:21px;border:2px solid var(--brand);border-radius:6px;margin-top:3px}
+  .tool-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:860px){.tool-slots{grid-template-columns:1fr}}
+  .tool-slot{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .tool-slot h4{font-size:1rem;margin-bottom:6px}
+  .tool-slot p{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+  .link-state{color:var(--warn-ink);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:999px;padding:2px 11px;font-size:.78rem;font-weight:700;display:inline-block}
+  .next-level{background:var(--dark);color:var(--dark-ink);border-radius:22px;padding:28px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .next-level h3{font-size:1.25rem;margin-bottom:6px}
+  .next-level p{color:var(--dark-muted);margin:0;font-size:.94rem;max-width:36em}
+  .next-level .btn{margin-left:auto}
+  @media(max-width:640px){.next-level .btn{margin-left:0;width:100%}}
+  .risk-box{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px;font-size:.95rem}
+  .risk-box b{font-family:"Noto Serif SC",serif}
+  /* article view */
+  .reader{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:var(--shadow)}
+  @media(max-width:600px){.reader{padding:22px 18px}}
+  .reader h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:900;margin:10px 0 16px}
+  .reader h3{font-size:1.12rem;margin:26px 0 10px}
+  .reader p{margin:0 0 12px}
+  .post-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.85rem}
+  .cat{font-size:.78rem;font-weight:700;color:var(--brand);background:var(--surface2);border-radius:999px;padding:2px 11px}
+  .mini-disclosure{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:12px;padding:10px 14px;font-size:.88rem;display:flex;gap:10px;align-items:flex-start}
+  .direct-answer{background:var(--surface2);border-radius:14px;padding:18px 20px;margin:18px 0}
+  .direct-answer b{font-family:"Noto Serif SC",serif;color:var(--brand)}
+  .direct-answer p{margin:6px 0 0}
+  .prompt-box{background:var(--dark);color:var(--dark-ink);border-radius:16px;padding:20px;margin:16px 0}
+  .prompt-box .pb-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .prompt-box .pb-head b{font-size:.92rem}
+  .prompt-box .pb-head .btn{margin-left:auto;padding:8px 18px;min-height:38px;font-size:.88rem}
+  .prompt-box pre{white-space:pre-wrap;word-break:break-word;font-family:"JetBrains Mono","Noto Sans SC",monospace;font-size:.9rem;line-height:1.7;margin:0;background:rgba(255,255,255,.05);border-radius:12px;padding:16px}
+  .steps-list{margin:0;padding-left:1.3em}
+  .steps-list li{margin:7px 0}
+  .reader-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+  .reader-nav .btn{flex:1;min-width:130px}
+  /* trust */
+  .trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:760px){.trust-grid{grid-template-columns:1fr}}
+  .trust{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .trust h3{font-size:1.08rem;margin-bottom:8px}
+  .trust p{color:var(--muted);font-size:.94rem;margin:0 0 10px}
+  .trust ul{margin:0 0 12px;padding-left:1.15em;font-size:.94rem;color:var(--muted)}
+  .trust li{margin:5px 0}
+  .trust pre{white-space:pre-wrap;font-family:inherit;font-size:.92rem;background:var(--surface2);border-radius:12px;padding:16px;margin:0 0 14px;line-height:1.7;color:var(--ink)}
+  footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);font-size:.88rem}
+  footer .foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+  footer .foot-links a{font-weight:700;text-decoration:none}
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60;max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="disclosure">
+  <div class="wrap">
+    <span class="ad-tag">#ad</span>
+    <span>联盟披露：本站含联盟推广位（目前标注「联盟链接待接入」）。你通过链接购买，我们可能获得佣金，你的价格不变。推荐顺序按「对你有没有用」排，不按佣金排。</span>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" data-home><span class="logo-mark" aria-hidden="true">梯</span>AI 怎么用 <span class="sample-badge">样品站 · 待审</span></a>
+    <div class="links">
+      <a href="#quiz" data-home-scroll="quiz">30 秒自测</a>
+      <a class="lv" href="#L0">L0</a><a class="lv" href="#L1">L1</a><a class="lv" href="#L2">L2</a>
+      <a class="lv" href="#L3">L3</a><a class="lv" href="#L4">L4</a><a class="lv" href="#L5">L5</a>
+      <a href="#about" data-home-scroll="about">About</a>
+      <a href="#contact" data-home-scroll="contact">Contact</a>
+      <a href="#disclosure" data-home-scroll="disclosure">联盟披露</a>
+    </div>
+  </div>
+</nav>
+
+<div id="view-home">
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>AI 不会用？<br><span class="hl">先测你在哪一级。</span></h1>
+      <p class="lead">每个人都能打开 AI，但打开之后第一句问什么、怎么让它干活、怎么调用 Agent、怎么搭一个 BOT——没人教过你。这个站就是一条梯子：从不会，到会用聊天、会用 Agent、会搭工作流、会搭 BOT，最后会做一个小产品。</p>
+      <ul class="hero-points">
+        <li><span class="tick">✓</span><span><b>不跳级。</b>每一级都是下一级的地基，学完能做出一个具体的东西，再往上爬。</span></li>
+        <li><span class="tick">✓</span><span><b>每篇先给答案。</b>开头直接告诉你怎么做，带能一键复制的提示词或命令，照着做就行。</span></li>
+        <li><span class="tick">✓</span><span><b>先免费，后付费。</b>免费版够用就说够用；不编造价格和评分，工具位都标注联盟链接状态。</span></li>
+      </ul>
+      <div class="hero-stats">
+        <div><div class="num">6 级</div><div class="lbl">L0 新手 → L5 做产品</div></div>
+        <div><div class="num">66 篇</div><div class="lbl">每级 11 篇实操</div></div>
+        <div><div class="num">30 秒</div><div class="lbl">测出你在哪一级</div></div>
+      </div>
+    </div>
+    <div class="quiz" id="quiz" aria-live="polite">
+      <h2>30 秒自测：你在哪一级？</h2>
+      <p class="sub">4 个问题，按真实情况选。测完直接进你那一级，不用从头学。</p>
+      <div id="quizBody"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="pain">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>你卡在哪一句？</h2>
+      <p>不用先想清楚要学什么。找到最像你的那句，点进去就是你该开始的地方。</p>
+    </div>
+    <div class="pain-grid">
+      <a class="pain" href="#L0"><q>打开 AI，不知道第一句问什么</q><p>问了也答得笼统，用一次就放弃了。</p><span class="go">从 L0 开始 →</span></a>
+      <a class="pain" href="#L1"><q>会聊天，但交不出能用的活</q><p>邮件、报价、帖子写出来还要大改，不如自己写。</p><span class="go">从 L1 开始 →</span></a>
+      <a class="pain" href="#L2"><q>听说 Agent 能干活，装都不敢装</q><p>Claude Code、Codex 听过，怕删错文件、怕权限给太多。</p><span class="go">从 L2 开始 →</span></a>
+      <a class="pain" href="#L3"><q>每天重复活吃掉一两个小时</q><p>抄表、提醒、汇总，全靠手动，忙起来就漏。</p><span class="go">从 L3 开始 →</span></a>
+      <a class="pain" href="#L4"><q>想有个 BOT 替我值班</q><p>客服、内容、提醒，想搭但不知道从哪下手、怕它胡说。</p><span class="go">从 L4 开始 →</span></a>
+      <a class="pain" href="#L5"><q>会搭了，想变成能卖的产品</q><p>不知道 MVP 做多大、怎么定价、第一个客户在哪找。</p><span class="go">从 L5 开始 →</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="ladder">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>一条梯子，六级</h2>
+      <p>每一级都有统一的页面：给谁学、学完能做出什么、学习目标、11 篇内容、7 天或 2 周计划、考核标准，和下一级的入口。</p>
+    </div>
+    <div class="ladder" id="ladderList"></div>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>这个站的规矩</h2>
+      <p>站在你这边，不站在工具商家那边。下面三条，每篇文章都遵守。</p>
+    </div>
+    <div class="principles">
+      <div class="principle"><h3>先解决问题，再提工具</h3><p>每篇开头先给直接答案和能复制的做法。工具只是手段，免费版够用就明确说够用，不为了佣金让你升级。</p></div>
+      <div class="principle"><h3>先只读，后动手</h3><p>Agent 和 BOT 都按这个顺序教：先看它怎么想、怎么答，确认靠谱了，再给它改文件、发消息的权限。安全感是学下去的前提。</p></div>
+      <div class="principle"><h3>不承诺收益，不自动下单</h3><p>交易 BOT 只教提醒，不教自动下单，更不承诺赚钱。涉及钱的决定，永远由人来做——这是 L4 的红线。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><h2>About</h2><p>这个站为什么存在、为谁做。</p></div>
+    <div class="trust-grid">
+      <div class="trust"><h3>我们解决什么问题</h3><p>AI 工具人人能打开，但「怎么用」没人系统教过：第一句问什么、怎么让它交活、怎么调用 Agent、怎么搭 BOT。本站把这条路拆成 L0–L5 六级，每级学完能做出一个具体成果。</p><p>业务场景（写报价、回客户、做内容）是第二层用例，会穿插在每一级里；主线始终是「怎么用 AI」本身。</p></div>
+      <div class="trust"><h3>内容怎么做</h3><ul><li>每篇开头先给直接答案，再讲步骤和避坑</li><li>每篇带能复制的提示词或命令，照着做能复现</li><li>不编造真实价格和评分；工具位标注联盟链接状态</li><li>Agent 类内容变化快，会定期复查更新</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head"><h2>Contact</h2><p>卡在哪一级、哪篇文章做不下去，或者想合作——按模板写，我们看得懂也回得快。</p></div>
+    <div class="trust-grid">
+      <div class="trust"><h3>联系方式</h3><p>正式域名邮箱接入中，邮箱公布前先用右侧模板整理好你的问题。涉及账号、付款的问题请直接找对应工具的官方支持，我们无法代查你的账户。</p><p>纠错特别欢迎：哪一步过时了、哪条命令跑不通，告诉我们级别和篇名即可。</p></div>
+      <div class="trust"><h3>可复制的联系模板</h3><pre id="contactTpl">主题：[L几 / 文章标题] 我的问题
+
+我在哪一级：
+我照着做了哪一步：
+卡住的地方（报错原文贴这里）：
+我想要的结果：</pre><button class="btn btn-ghost" type="button" data-copy="contactTpl">复制模板</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="disclosure">
+  <div class="wrap">
+    <div class="sec-head"><h2>Affiliate Disclosure · 联盟披露</h2><p>钱的事说在前面，你才敢信后面的推荐。</p></div>
+    <div class="trust-grid">
+      <div class="trust"><h3>联盟链接怎么运作</h3><ul><li>本站部分工具位是联盟推广位，标注 #ad 或「联盟链接待接入」</li><li>你通过链接购买，我们可能获得佣金，<b>你的价格不变</b></li><li>佣金由商家从营销预算支付，不是向你加价</li><li>同一需求尽量给至少两个备选，一个涨价或下架还有另一个</li></ul></div>
+      <div class="trust"><h3>推荐顺序怎么定</h3><ul><li>先看对你有没有用、免费版够不够，再看佣金</li><li>不编造价格、评分和「实测数据」；没有实测就说没有</li><li>本站的价值先来自教学内容，联盟只是后来的变现方式之一</li><li>交易相关内容只做提醒教学，不承诺收益</li></ul></div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<div id="view-level" hidden>
+  <section style="padding-top:34px"><div class="wrap" id="levelBody"></div></section>
+</div>
+
+<div id="view-article" hidden>
+  <section style="padding-top:34px"><div class="wrap" id="articleBody"></div></section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="#top" data-home>首页自测</a>
+      <a href="#L0">L0</a><a href="#L1">L1</a><a href="#L2">L2</a><a href="#L3">L3</a><a href="#L4">L4</a><a href="#L5">L5</a>
+      <a href="#about" data-home-scroll="about">About</a>
+      <a href="#contact" data-home-scroll="contact">Contact</a>
+      <a href="#disclosure" data-home-scroll="disclosure">Affiliate Disclosure</a>
+    </div>
+    <p>AI 怎么用 · L0–L5 爬梯子（样品站）。内容为教学示例，工具价格与功能以各官方页面为准；本站不编造价格和评分。交易 BOT 只做提醒教学，不自动下单，不承诺收益，投资有风险。</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+var LEVELS = [
+{id:"L0",color:"var(--l0)",name:"新手入门",tagline:"AI 怎么用，第一句问什么。10 分钟做出第一个有用的答案。",
+who:"完全没用过 AI，或打开过几次、问完觉得没用就放弃的人。不需要懂技术，手机就能学。",
+outcome:"10 分钟内用 AI 解决一个真实小问题：写一条消息、做一个决定表，或学会一个新概念。",
+goals:["知道第一句问什么，不再对着空白框发呆","掌握万能提问公式：背景 + 目标 + 要求 + 例子","会核查 AI 的回答，不被一本正经的胡说带偏","知道免费版够不够用，不乱花钱"],
+planTitle:"7 天计划（每天 15 分钟）",
+plan:[["第 1 天","选一个工具，问出第一个问题，拿到一个能用的答案"],["第 2 天","用万能公式改写昨天的提问，对比答案质量"],["第 3 天","让 AI 帮你写一条真实要发的消息"],["第 4 天","让 AI 当老师，讲清一个你不懂的概念"],["第 5 天","用利弊表做一个真实决定"],["第 6 天","练习核查：故意问一个带数字的问题并验证"],["第 7 天","复盘：记下 3 个以后每周都会用的问法"]],
+exam:["能独立问出一个有用的答案，不用看教程","提问时会自动带上背景和要求","知道 AI 回答里的数字和事实要核查","能判断自己需不需要付费版"],
+tools:[["ChatGPT / Claude / Gemini（任选一）","新手先用免费版跑满一周，哪个顺手用哪个，不用纠结。"],["手机语音输入","打字慢就用语音问，AI 一样能答。"],["你的备忘录","把好用的问法存下来，这就是你的第一个提示词库。"]],
+articles:[
+["AI 怎么用？第一句到底问什么","第一句不用想得完美。先说清三件事：你是谁、你要什么、有什么要求。照下面模板填空，答案立刻从笼统变可用。","我是【身份，如：小店店主】。我要【目标，如：给客户写一条延期交货的消息】。要求：【语气礼貌、100 字以内、给出 2 个版本】。","打开任意一个 AI 工具（免费版即可）；把模板里的括号换成你的真实情况；选一个版本，改掉不像你说话的地方再发"],
+["ChatGPT、Claude、Gemini 新手先选哪个？","新手不用比参数，选一个免费版先用一周。写作和聊天选顺手的，查资料看它给不给来源，用不顺再换，迁移成本几乎为零。","请用大白话解释【一个你真不懂的概念】，举一个生活中的例子，最后问我一个问题检查我懂没懂。","三个工具各问同一个问题；比较哪个解释你最容易懂；定一个当主力，其余先不管"],
+["10 分钟做出第一个有用答案：万能提问公式","公式是：背景 + 目标 + 要求 + 例子。缺背景它就猜，缺要求它就自由发挥，缺例子它就写成公文腔。四样齐了，答案基本能直接用。","背景：我是【身份】，情况是【现状】。目标：我要【结果】。要求：【长度/语气/格式】。例子：像这样写——【贴一段你喜欢的写法】。","找一个你本周真要解决的小问题；按公式写满四行再发送；不满意就补一句「太长了，缩到一半」继续改"],
+["AI 回答太笼统怎么办？加这 4 样东西","笼统是因为你问得笼统。补上：具体场景、你的限制、想要的格式、不要什么。补完再问，答案会具体一个量级。","刚才的回答太笼统。补充：我的场景是，限制是【预算/时间/人数】，请按【清单/表格/步骤】输出，不要【空话/套话】。","把笼统的答案发回去并补四样信息；要求它先复述你的需求再回答；还笼统就让它先问你 3 个问题"],
+["不会写提示词？先学会给例子","给一个例子，胜过十句形容词。把你喜欢的写法贴给 AI，让它照着风格写，这是新手最快见效的一招。","请模仿下面这段的语气和结构，帮我写【新内容】。例子：【贴一段你满意的文字】。写完后告诉我你模仿了哪几个特点。","找一段你写得满意或喜欢的文字；贴给 AI 并说明要写的新内容；对比风格像不像，不像就指出差在哪"],
+["AI 会胡说八道吗？3 步核查法","会，而且说得像真的一样。涉及数字、日期、人名、法规时必须核查：让它给来源、换个问法再问、去官方渠道确认。","你刚才说的【数字/事实】，来源是什么？请给出处，并标注你有多确定。如果不确定，直接说不确定，不要编。","凡是答案里有具体数字和日期，先标出来；让它给出处，没有出处就当参考；重要决定去官方网站或原文件确认"],
+["手机上怎么用 AI？语音提问入门","手机上用 AI 不用打字：点语音输入，把问题说出来就行。说的时候按「背景—目标—要求」的顺序说，效果和打字一样。","（语音说）我是做【行业】的，帮我想 5 个【活动/帖子】点子，要接地气，不要太营销。","打开 AI App 的语音输入；像跟同事交代事情一样说清需求；答案太长就说「缩短成 3 条」"],
+["用 AI 学新东西：让它当你的私人老师","别让它一次讲完。让它分段讲、举例、再出题考你。被考住的地方，就是你没懂的地方，这比看十遍讲解有用。","请教我【概念】：先用一句话说清，再举生活例子，然后出 3 道题考我。等我答完再公布答案并讲解。","选一个你一直没搞懂的概念；按模板让它教学加出题；答错的题让它换个例子重讲"],
+["用 AI 做决定：利弊表这样问","纠结时让 AI 做利弊表，但要把你的真实约束告诉它，否则表再漂亮也跟你无关。最后拍板的还是你。","我在纠结【A 还是 B】。我的情况：【预算/时间/最在乎什么】。请做一张利弊表，并指出哪个因素对我最关键。不要替我做决定。","把两个选项和你的约束写清楚；看它指出的关键因素对不对；用自己的话复述决定理由，再拍板"],
+["免费版够用吗？什么时候才需要付费","偶尔问问题、写短文，免费版完全够用。每天高频用、要处理长文档或图片、免费额度天天用完时，再考虑付费——先免费跑满一周再决定。","（自查清单）过去一周我用了几次？有没有被额度卡住？有没有因为免费版做不成的事？三项都很少，就继续免费。","免费版连续用一周并简单记录；被卡住的次数超过 3 次再评估付费；付费前先确认取消订阅的路径在哪"],
+["新手最常见的 5 个错误","一问太笼统、二一次问太多、三不给背景、四全信不核查、五问完不追问。改掉这五个，你的答案质量立刻上一个台阶。","请先问我 3 个问题，搞清我的需求后，再给我【要的东西】。","一次只解决一个问题；答案不对先补背景，别急着换工具；每轮只改一个要求，看清什么起作用"]
+]},
+{id:"L1",color:"var(--l1)",name:"会用聊天",tagline:"让 AI 干活，不只是聊天。能交 1 封邮件、1 份报价、1 篇帖子。",
+who:"会跟 AI 聊天，但写出来的东西还要大改、交不出成品的人：小老板、创作者、自由职业者都从这里进阶。",
+outcome:"稳定产出能直接用的成品：邮件、报价、帖子、纪要，每件省下大半时间。",
+goals:["把「聊天」变「交活」：给材料、给标准、要成品","建立自己的提示词库，常用活一键复用","会改稿：语气、长度、结构一句话调整","知道哪些活能全交、哪些必须人工把关"],
+planTitle:"7 天计划（每天交一件真活）",
+plan:[["第 1 天","用 AI 写一封真要发的邮件，改到能直接发"],["第 2 天","做一份报价或提案初稿"],["第 3 天","写一篇要发布的帖子"],["第 4 天","把一次会议记录变成待办清单"],["第 5 天","总结一篇长文并核对重点"],["第 6 天","把本周好用的问法整理进提示词库"],["第 7 天","复盘：哪件活省时最多，下周固定下来"]],
+exam:["邮件、报价、帖子各交出一件能直接用的成品","有自己的提示词库，至少 5 条在复用","改稿不超过两轮就能定稿","知道事实和数字必须自己核"],
+tools:[["主力 AI（免费版先行）","L1 的活免费版大多够用，高频产出再评估付费。"],["文档工具","终稿和提示词库存在自己能导出的地方，不被工具绑架。"],["你的旧稿","最好的例子库：把写得好的旧邮件、旧报价喂给 AI 模仿。"]],
+articles:[
+["让 AI 写一封能直接发的邮件","关键是给它四样：收件人是谁、目的是什么、必须包含哪几点、你的语气例子。给齐了，基本改两处就能发。","帮我写一封邮件。收件人：【客户/老板】。目的：。必须包含：【要点1、要点2】。语气参考我以前的写法：【贴一段】。给 2 个版本：正式版和简洁版。","先贴一段你以前的邮件当语气例子；写清目的和必含要点；选版本后检查称呼、日期、金额再发"],
+["报价单和提案初稿，30 分钟搞定","别让 AI 编价格。价格和条款你给，它负责结构和措辞：需求理解、方案、交付物、时间线、价格表、售后，一气呵成。","按下面信息写报价提案初稿，不要编造价格。客户需求：。我的方案：。交付物：。时间：。价格：【你填】。结构：需求理解/方案/交付/时间/价格/售后。","先把价格和交付物自己定死；让 AI 按结构成文；逐项核对数字和承诺，别承诺做不到的"],
+["一篇帖子从选题到发布","让 AI 一次只做一步：先给选题角度，你选一个；再列大纲，你改；最后成文。一步到位写出来的帖子通常又空又长。","我是做【领域】的，受众是。先给我 5 个帖子选题角度，每个一句话说明为什么有人看。不要直接写全文。","先选角度再要大纲；大纲改顺了再成文；标题单独要 10 个，挑最不标题党的"],
+["会议纪要变待办清单","把录音转文字或笔记贴给 AI，要求只输出：决定了什么、谁负责、什么时候交。没定的事单独列，别让它替你拍板。","把下面会议记录整理成三部分：1 已决定的事 2 待办（负责人+截止时间）3 没定下来的问题。记录里没写的不要编。记录：【贴】","贴原始记录，别先自己整理；核对负责人和时间有没有写错；待办发到群里让大家确认"],
+["长文总结不丢重点","要求它先给一句话结论，再给要点，最后标注原文哪段支撑每个要点。这样你能快速验证它没瞎总结。","总结下面文章：先一句话结论，再 5 个要点，每个要点标注出自原文哪一段。原文没说的不要加。文章：【贴】","贴全文或链接内容；抽查两个要点回原文核对；重要文件总结后仍要自己扫一遍原文"],
+["改稿：一句话变语气、变长度","改稿别重写，让 AI 按指令改：变正式、变口语、缩一半、加例子。一次只改一个维度，你才看得清效果。","把下面这段改得【更口语/更正式】，长度【缩到一半】，意思不变，不要加新信息：【贴原文】","明确改什么、不改什么；改完通读一遍查意思有没有变；不满意就指出具体哪句不对"],
+["乱数据整理成表格","把乱糟糟的文字、聊天记录贴给 AI，要求按列整理成表格，并标注哪些信息缺失。它整理，你核对。","把下面内容整理成表格，列：【姓名/电话/需求/日期】。信息缺失的格子写「缺」，不要猜。内容：【贴】","先定好列名再贴内容；检查「缺」的格子去补；导出前抽查几行原始记录"],
+["客服回复模板库：高频问题先备好","把客户最常问的 10 个问题列出来，让 AI 按你的语气写回复模板，你审完存好。以后复制粘贴改个名字就能发。","我是【行业】商家。针对下面 10 个高频问题，各写一条回复模板，语气【亲切/专业】，每条 80 字内，留给名字和订单号。问题：【列】","先列真实高频问题，别让它编；逐条审，承诺类的措辞自己定；存进备忘录，手机能快速复制"],
+["简历和自我介绍优化","AI 能帮你把经历写得具体：做了什么、结果如何、数字多少。但经历必须真实，编造的数字面试一问就穿。","帮我优化下面简历段落：用「动作+结果+数字」的结构，数字只能用我提供的，没有的不要编。原文：【贴】","先把真实经历和数字列全；让它只改表达不加事实；投递前自己读一遍，确保每句都答得上来"],
+["一稿多发：长文切短帖","一篇长文可以切成多条短帖：一个观点一条。让 AI 先列可切的观点，你挑，再逐条成文，别让它一次全写完。","把下面长文拆成 5 条短帖的选题，每条一个观点，标注出自原文哪段。先列选题，不要写全文。长文：【贴】","先挑观点再逐条写；每条加上你自己的例子；排好发布顺序，别同一天全发"],
+["建立你的提示词库","把验证好用的问法存成模板：名称、适用场景、模板正文、注意事项。用一次改一次，三个月后这就是你的生产力资产。","（模板格式）名称：【写邮件】场景：【客户沟通】正文：【你的模板】注意：【金额日期要核】","每次交完一件满意的活就存模板；模板里把变量用标出；每月清理一次不好用的"]
+]},
+{id:"L2",color:"var(--l2)",name:"会用 Agent",tagline:"让 Agent 连续干 10 件事。Claude Code / Codex / Gemini CLI / Antigravity / Grok Build，先只读，再修 1 个小 bug。",
+who:"会用聊天干活，想让 AI 直接动手改文件、跑命令、连续完成任务的人。需要会用一点终端，不会可以边学边来。",
+outcome:"能安全地指挥一个 Agent：先只读摸清项目，再修好 1 个小 bug，全程可回滚。",
+goals:["分清聊天和 Agent：一个出主意，一个动手干活","装好一个 Agent 并完成第一次只读任务","权限三档分明：只读 / 改文件 / 跑命令","会用 Git 兜底，改乱了能一键回滚"],
+planTitle:"2 周计划（每步 2 天）",
+plan:[["第 1–2 天","装好终端、Git 和一个 Agent，跑通 hello"],["第 3–4 天","只读任务：让 Agent 讲清一个项目的结构"],["第 5–6 天","写好项目说明文件，让 Agent 少犯错"],["第 7–8 天","修第一个小 bug：先出方案，你确认再动手"],["第 9–10 天","让 Agent 写测试，验证修复没副作用"],["第 11–12 天","练习回滚：故意改错再恢复"],["第 13–14 天","拆一个真实任务成 10 步，让 Agent 连续完成"]],
+exam:["能独立安装并启动一个 Agent","完成过只读分析 + 修 1 个小 bug","每次动手前会先看方案、动手后看 diff","会用 Git 回滚，不怕改乱"],
+tools:[["Claude Code / Codex / Gemini CLI","三选一先上手，概念相通，学会一个其余都快。联盟链接待接入，先看官方免费/试用。"],["Antigravity / Grok Build","同类 Agent 备选，适合想换生态或多模型对比的人。"],["Git","你的安全带。没有 Git 兜底，不要让 Agent 改重要项目。"]],
+articles:[
+["Agent 是什么？和聊天有什么区别","聊天是出主意，Agent 是动手干活：它能读你的文件、改代码、跑命令、看报错再自己修。权力大，所以要先只读、再放权。","（给 Agent 的第一句话）先不要改任何文件。读一下这个项目，告诉我：它是做什么的、主要文件有哪些、怎么运行。","先理解区别再安装；第一次永远只读；确认它读懂了，再给第一个小任务"],
+["五个 Agent 怎么选？Claude Code / Codex / Gemini CLI / Antigravity / Grok Build","不用比谁最强，看你已有的订阅和习惯：已有哪家订阅先用哪家，都没有就先用有免费额度的。概念相通，换工具成本低。","（自查）我已有哪家 AI 订阅？我的电脑系统是什么？我主要写什么语言？按这三条选第一个。","先查自己已有订阅；装一个跑通只读任务；用一周再决定要不要试第二个"],
+["安装前准备：终端、Git、备份","装 Agent 前先备三样：能打开终端、装好 Git、重要项目先提交或备份。这三样齐了，后面怎么折腾都不怕。","git --version && git status","打开终端确认能输入命令；项目目录里 git init 并完成第一次提交；重要文件另存一份备份"],
+["第一次只读任务：让 Agent 读懂项目","第一次只让它读，不让它改。问清项目结构、运行方式、关键文件，它答对了，说明它真的读懂了，你也摸清了它的脾气。","只读模式：不要修改任何文件。请说明这个项目的结构、入口文件、运行命令，以及你觉得最容易出 bug 的地方。","明确说只读；核对它说的运行命令能不能跑；把它的说明存下来当项目地图"],
+["让 Agent 修一个小 bug 的正确姿势","顺序是：描述现象、让它先定位并出方案、你确认、它动手、你看 diff、跑测试验证。跳过方案确认，是改乱的头号原因。","有个 bug：【现象】，复现步骤：。先定位原因并给出修复方案，不要直接改。等我确认后再动手。","选一个小而明确的 bug 练手；方案看不懂就让它解释到懂；改完逐行看 diff 再提交"],
+["权限怎么给？只读 / 改文件 / 跑命令三档","权限分三档逐级放：只读最安全，改文件要看 diff，跑命令要看它跑什么。删除、安装、联网类命令，永远手动确认。","（原则）只读：随便。改文件：先方案后动手。跑命令：逐条确认，尤其是 rm、安装、推送类命令。","在 Agent 设置里开启命令确认；危险命令一律拒绝并问为什么；新项目一律从只读开始"],
+["写好项目说明，让 Agent 少犯错","给项目根目录放一份说明文件（AGENTS.md 或同类）：项目是做什么的、怎么运行、规矩是什么。Agent 每次开工先读它，犯错率明显下降。","# 项目说明\n- 用途：\n- 运行：【命令】\n- 测试：【命令】\n- 规矩：改动要小、先出方案、不删文件、不改【禁区】","把运行和测试命令写准；规矩写具体，别写空话；Agent 犯一次错就补一条规矩进去"],
+["让 Agent 先写测试，再改代码","先有测试，才知道改对没有。让 Agent 为 bug 写一个能复现的测试，修复后测试变绿，再跑全量测试防副作用。","先为这个 bug 写一个复现测试，跑给我看它失败；然后修复，再跑这个测试和全量测试，把结果贴出来。","测试先红后绿才算修好；全量测试有失败先停下分析；测试文件一起提交"],
+["代码审查：让另一个 Agent 挑刺","写代码的和审代码的最好不是同一个。换一个 Agent 或新开会话，让它只挑问题：逻辑、安全、边界情况。","审查刚才的改动（git diff）：只列问题，按严重程度排序，每条说明为什么是问题。不要直接改代码。","审查只出清单不动手；你逐条判断采纳与否；采纳的再让原 Agent 修"],
+["Agent 改乱了怎么办？Git 回滚","改乱不可怕，没兜底才可怕。动手前先提交，改乱后看 diff，不行就回滚到上一个提交，损失为零。","git diff\n# 放弃未提交的改动（确认不要了再执行）：\ngit checkout --.","动手前 git status 确认干净并提交；改乱先看 diff 找问题；确认不要了再回滚，别在慌乱中乱敲命令"],
+["把大任务拆成 10 步，让 Agent 连续干","Agent 连续干活的前提是拆得细：每步有明确产出和验证方式。拆不动的任务，先让它帮你拆，你审完再开工。","把【大任务】拆成不超过 10 步，每步写清：做什么、产出什么、怎么验证。先给我清单，不要动手。","清单你审过再开工；每步完成看一眼产出；中途跑偏就停下纠正，别让它一路错下去"]
+]},
+{id:"L3",color:"var(--l3)",name:"会搭工作流",tagline:"把重复活交给自动化。n8n / Zapier / Make，1 条流程每天自动跑，省 30–60 分钟。",
+who:"每天被抄表、提醒、汇总、转发吃掉时间的人：小老板、运营、自由职业者。不需要会写代码。",
+outcome:"1 条真实工作流每天自动运行，出错有提醒，你只需要处理例外情况。",
+goals:["找出最值得自动化的重复活","跑通第一条流程：触发 → 处理 → 通知","会接 AI 节点做分类、摘要、初稿","有日志和重试，流程挂了你能知道"],
+planTitle:"2 周计划（每步 2 天）",
+plan:[["第 1–2 天","盘点重复活，选出最烦的一件"],["第 3–4 天","选平台并跑通官方示例流程"],["第 5–6 天","搭自己的第一条：表单进表加通知"],["第 7–8 天","接入 AI 节点做分类或摘要"],["第 9–10 天","加出错提醒和日志"],["第 11–12 天","真实运行，处理例外情况"],["第 13–14 天","复盘省了多少时间，规划第二条"]],
+exam:["1 条流程连续自动运行 7 天","出错时你能收到提醒并定位","说得清这条流程每月省多少时间","知道免费额度边界，不超支"],
+tools:[["n8n / Zapier / Make（三选一）","新手先用界面最顺手的，免费额度跑通再说。联盟链接待接入。"],["表单 + 表格","大多数流程的入口和仓库，先用你已有的。"],["通知渠道","邮件或聊天工具，流程的结果和报错都要能找到你。"]],
+articles:[
+["工作流是什么？先找每天重复的活","工作流就是把「每次都一样」的步骤交给机器：有新表单就进表、发通知、建待办。先找重复活，别先学工具。","（盘点模板）这件事我每周做几次？每次几分钟？步骤是不是每次都一样？三项都高，就是第一个自动化目标。","列出本周重复做的 5 件事；按频率乘耗时排序；选第一名当目标，其余先放着"],
+["n8n、Zapier、Make 怎么选？","新手看三点：界面顺不顺手、免费额度够不够跑通、要连的应用支不支持。先跑通一条，选错也能迁，别在选择上耗一周。","（自查）我要连的应用有哪些？每月大概跑多少次？我愿意自己维护服务器吗？","列出要连的应用清单；各平台免费版试搭同一条流程；选跑通最快的那个"],
+["第一条流程：表单进表自动通知","最经典的入门流程：客户填表单 → 自动进表格 → 你收到通知。三个节点跑通，你就理解了所有工作流的骨架。","（流程骨架）触发：新表单提交 → 动作：写入表格 → 动作：发通知给我（带客户姓名和需求摘要）","先用测试数据跑通全程；通知里带关键信息，别只写「有新提交」；真实上线前自己填一次表验证"],
+["客户留言自动提醒，不再漏单","漏单往往不是没客户，是回复太晚。留言一进来就提醒你，并自动回一句收到，客户安心，你也不漏。","（自动回复模板）您好，留言已收到，我们会在【时间】内回复。急事请打【电话】。","留言入口接上触发器；自动回复只承诺你做得到的时限；提醒要到你真会看的渠道"],
+["内容自动分发：一条变多条","写好一条内容，自动改格式发到其他渠道。注意各平台规矩不同，自动分发前先人工审一版模板。","把下面内容改成【目标平台】的格式：长度、语气、保留核心观点，不要加原文没有的信息：【贴】","先手动改 3 次摸清格式差异；模板定型后再自动化；发布前保留人工确认一步"],
+["发票和收款提醒自动化","催款靠记性必漏。到期前自动提醒客户、逾期再提醒你，措辞提前写好，系统发比人催更不伤感情。","（提醒模板）您好，【发票号】将于【日期】到期，金额。如已付款请忽略，谢谢。","先整理应收清单和到期日；提醒分到期前和逾期后两档；金额等关键信息发送前抽查"],
+["日报周报自动汇总","每天的数据自动汇总成一段话发给你：销量、留言、待办。AI 负责写成句子，数字必须来自原始数据，别让它编。","根据下面数据写今日简报：只用给定数字，没有的数据写「无」。格式：三行结论加异常提醒。数据：【贴】","先定好数据来源和口径；简报里每个数字能溯源；异常阈值提前定好"],
+["给工作流接 AI 节点：分类与摘要","AI 节点最适合两件事：给留言分类、给长内容做摘要。输出格式要定死（只输出类别名），下游才好接。","把下面留言分类，只输出一个类别名：【咨询/投诉/合作/其他】。不要解释。留言：【贴】","输出格式定死并给例子；分类结果抽查一周；分错的案例补进提示词"],
+["流程出错了怎么办？日志与重试","流程一定会出错，关键是出错你能知道、能定位。开日志、设失败通知、重要步骤可重试，这三样是标配。","（检查清单）失败通知开没开？日志保留几天？哪一步失败能自动重试、哪一步必须人工处理？","故意用坏数据测一次失败路径；通知里带失败步骤和原因；修好后重跑失败的那条"],
+["成本与额度：免费额度先跑通","先用免费额度把流程跑通、验证真省时间，再考虑付费。盯住每月运行次数，流程跑飞了额度烧得比你想的快。","（自查）这条流程每月跑多少次？免费额度是多少？超了会停还是会扣费？","上线前算清月运行量；给流程设运行上限或提醒；付费前确认取消路径"],
+["1 条流程每天省 30–60 分钟的复盘法","自动化值不值，算账说话：原来每次几分钟、每月几次、现在还要花几分钟处理例外。算清了才知道下一条搭什么。","（复盘表）原耗时/次 × 次数/月 − 例外处理耗时 = 月省时间。","真实记录一周例外情况；月省低于 2 小时的流程考虑简化或停掉；省时最多的模式复制到下一条"]
+]},
+{id:"L4",color:"var(--l4)",name:"会搭 BOT",tagline:"自己搭一个 BOT，替你值班。客服 BOT、内容 BOT、提醒 BOT 先做；交易 BOT 只做提醒、不自动下单。",
+who:"已经会用 Agent 或工作流，想让一个 BOT 长期替自己值班的人：商家、创作者、投资者（只做提醒）。",
+outcome:"一个能连续值班 7 天的 BOT：答高频问题、产内容草稿或发提醒，出错能转人工。",
+goals:["三类 BOT 先选一类，不贪多","给 BOT 划边界：能答什么、不能答什么、何时转人工","有日志和人工审核，BOT 说错你能发现","交易 BOT 只提醒不下单，风险红线清楚"],
+planTitle:"2 周计划（每步 2 天）",
+plan:[["第 1–2 天","选一类 BOT，列出它要处理的 10 个高频场景"],["第 3–4 天","准备知识库：把真实问答和文档整理干净"],["第 5–6 天","搭最小版，先在自己账号上测"],["第 7–8 天","划边界：不会答的转人工，敏感问题拒答"],["第 9–10 天","接日志，每天看它答了什么"],["第 11–12 天","小范围上线，人工盯梢"],["第 13–14 天","复盘错答，修知识库，决定是否扩大"]],
+exam:["BOT 连续运行 7 天，无重大错答","不会答的问题能正确转人工","你每天能看到日志并处理例外","（交易类）只有提醒，没有自动下单"],
+tools:[["AI 模型接口","BOT 的大脑，先用小额度测通再放大。联盟链接待接入。"],["部署环境","先本地跑通，再上云端值班；账号和密钥自己保管。"],["日志与通知","BOT 的黑匣子，没有日志不要上线。"]],
+risk:"风险提示：BOT 会答错、会被人套话、可能泄露你喂给它的数据。上线前先划边界、开日志、备转人工。交易 BOT 本站只教提醒（价格、信号、风控提醒），不教自动下单，不承诺任何收益；投资决策和下单必须由你本人完成，亏损风险自担。",
+articles:[
+["BOT 是什么？客服 / 内容 / 提醒三类先选一","BOT 就是长期值班的自动化助手。新手先选一类：客服答高频问题、内容产草稿、提醒盯价格日程。一类跑稳了再加第二类。","（自查）我最想让 BOT 替我值什么班？它每天要处理几次？答错的代价有多大？","选代价最小、频率最高的那类先做；列出 10 个高频场景；其余场景明确不做"],
+["客服 BOT：先答 10 个高频问题","别想着答一切。先把客户最常问的 10 个问题答准，覆盖大半咨询；其余一律转人工。答得准比答得多重要。","你是【商家】的客服。只根据下面资料回答，资料里没有的就说「这个问题我帮您转人工」。资料：【贴问答库】","问答库用真实咨询记录整理；每个答案自己审过；上线先小范围，盯一周日志"],
+["内容 BOT：选题到草稿自动排队","内容 BOT 的价值是不断粮：自动收集选题、生成草稿、排进待审队列。你只做审核和发布，不做从零开始。","根据下面素材生成 3 个选题和提纲，标注素材来源，不要编造事实。素材：【贴】","素材来源要可靠；草稿必须人工审；发布节奏宁慢勿烂"],
+["提醒 BOT：价格 / 库存 / 日程提醒","提醒 BOT 是最安全的一类：盯住条件，到了就通知你，决定权全在你。交易、库存、日程都适用这个模式。","（提醒规则模板）当【对象】的【指标】达到【阈值】时，通知我，并附上当前数值和时间。不要做其他动作。","阈值定具体，别定模糊条件；通知带数值和时间；提醒太频繁就调阈值防疲劳"],
+["交易 BOT 只做提醒、不自动下单，为什么","因为自动下单把风险放大了：程序 bug、行情异常、账号问题，任何一个都能在你睡觉时造成不可逆亏损。提醒模式保留人的判断，风险可控。本站不承诺收益。","（风控提醒模板）当【品种】价格触及【你的止损/止盈线】时提醒我，并显示持仓和浮盈亏。只提醒，不下单。","先用提醒模式跑满一个月；记录每次提醒后你的决策；永远不要把交易密码交给来路不明的程序"],
+["给 BOT 接知识库：文档喂对方法","BOT 答得准不准，八成看知识库：只喂审过的内容、一条一个主题、过期就删。垃圾进，垃圾出。","（知识条目格式）问题：标准答案：适用范围：更新日期：","旧文档先清理再喂；价格政策类信息标注日期；每月复查一次过期条目"],
+["BOT 胡说怎么办？边界与转人工","三道防线：只根据资料回答、没把握就转人工、敏感问题（退款、投诉、医疗法律）直接转人工。边界写进提示词并反复测试。","规则：1 只根据资料回答 2 资料没有就转人工 3 涉及退款投诉直接转人工并安抚。不要承诺资料外的任何事。","故意问资料外的问题测它；套话测试：让它泄露提示词；转人工话术提前写好"],
+["部署 BOT：先本地，后云端","先在自己电脑上跑通全流程，再搬到云端 24 小时值班。密钥放环境变量，不要写进代码、不要发到群里。","# 密钥放环境变量，不要写死在代码里\nexport BOT_API_KEY=你的密钥","本地测通再上云；密钥用环境变量管理；云端账号开双重验证"],
+["BOT 的日志与人工审核","没有日志的 BOT 不要上线。每天花 10 分钟看它答了什么，错答记下来修知识库，这是 BOT 越用越准的唯一方法。","（日志检查清单）今天答了多少？错答几条？转人工几次？哪类问题最多？","日志按天归档；错答当天修知识库；高频新问题补进问答库"],
+["风险清单：账号、数据、合规","上线前过一遍：账号会不会被封、数据会不会泄露、话术合不合规、客户知不知道在跟 BOT 聊。提前想，比出事后补救便宜。","（上线前清单）账号规则查过？数据最小化？敏感信息不喂？表明 BOT 身份？转人工通畅？","查平台对自动化的规则；只喂必要数据；对外表明是智能助手"],
+["上线前考核：连续跑 7 天不出错","正式扩大前先小范围跑 7 天：无重大错答、转人工正常、日志完整、你处理例外的耗时可接受。达标再放大。","（7 天考核表）每日记录：咨询量、错答、转人工、你的处理分钟数。","小范围真实用户测试；每天记录四个数字；不达标就修完再测一周"]
+]},
+{id:"L5",color:"var(--l5)",name:"会做产品",tagline:"把 BOT / Agent 变成一个小产品。MVP、定价、找第一个客户。",
+who:"已经能搭 BOT 或工作流，想把它变成有人付费的小产品的人。不需要融资，不需要团队。",
+outcome:"一个最小可用产品（MVP）上线，并找到第一个真实付费或试用客户。",
+goals:["先找用户聊，再写代码","MVP 只做一个核心功能","定价卖结果，不卖功能清单","跑通收款与交付的最小闭环"],
+planTitle:"2 周计划（每步 2 天）",
+plan:[["第 1–2 天","找 10 个目标用户聊，记录原话"],["第 3–4 天","定 MVP：只留一个核心功能"],["第 5–6 天","做出能用的最小版"],["第 7–8 天","写一句话落地页，说清价值"],["第 9–10 天","定价并跑通收款与交付"],["第 11–12 天","找第一个客户，手动交付"],["第 13–14 天","收集反馈，决定迭代还是止损"]],
+exam:["和至少 10 个目标用户聊过","MVP 上线且有人真实使用","有第一个付费或明确试用客户","算得清成本：接口、服务器、你的时间"],
+tools:[["部署与域名","产品要有一个能打开的地址，先小后大。联盟链接待接入。"],["收款方式","先用你已有的合规收款渠道跑通闭环。"],["反馈表","用户原话是最好的产品文档，系统记录。"]],
+articles:[
+["从 BOT 到产品：先找 10 个真实用户聊","别先写代码。找 10 个有这个痛点的人聊：他们现在怎么解决、花多少时间、愿不愿意试。聊完你才知道该做什么。","（访谈提纲）你上次遇到这个问题是什么时候？当时怎么解决的？花了多久？如果有个工具能解决，你愿意试吗？","聊真实经历，不问假设；记录原话，不总结成你想听的；10 个人里没人痛，就换方向"],
+["MVP 只做一个功能","MVP 不是简陋版全功能，而是只做最核心的那一个功能，做到能用。功能越少，上线越快，学到的越多。","（砍功能清单）这个功能去掉，用户还能完成核心任务吗？能，就砍。","核心任务一句话写清；其余功能进待办清单；两周内必须上线"],
+["定价怎么定？先卖结果，不卖功能","用户买的是省下的时间、赚到的钱、少犯的错，不是功能清单。定价先锚定结果价值，再用小步测试验证，别拍脑袋。","（定价自查）用户用它每月省多少时间/钱？我的成本是多少？这个价格用户需要想多久？","先定一个能快速决策的价格；真实成交验证，别问「你愿意付多少」；涨价靠新价值，不靠话术"],
+["找第一个客户的渠道","第一个客户通常来自你已经在的地方：社群、老客户、同行圈子。手动找、手动交付，先有真实使用再谈增长。","（私信模板）我做了个小工具解决【痛点】，想请你免费试一周，换你一句真实反馈。可以吗？","先列 20 个可能的人；一对一聊，不群发广告；免费试用换反馈和案例"],
+["落地页一句话说清价值","落地页第一句要回答：给谁、解决什么、有什么结果。说不清的一句话，产品大概率也没想清。","（一句话模板）帮【人群】在【时间】内【结果】，不用【旧办法的痛苦】。","写 10 个版本挑最具体的；给 3 个目标用户看，问他们理解成什么；理解错了就改"],
+["收款与交付的最小闭环","先跑通最小闭环：用户付钱、你交付、能退款、能联系到你。自动化以后再说，手动交付先验证有人真买。","（闭环清单）价格写清？付款方式通？交付时间承诺？退款规则？联系方式？","自己走一遍购买流程；退款规则提前写明；交付后主动问一句用得怎么样"],
+["用户反馈变迭代清单","反馈分三类：必须修的 bug、高频想要的功能、个别人的偏好。只做前两类，第三类先记下来。","（反馈表）谁说的/原话/类型（bug/高频/偏好）/处理决定","原话记录，不转述；高频以不同用户计数；每周只排最重要的三件事"],
+["增长：内容加口碑，先于广告","小产品先靠内容和口碑：把解决问题的过程写出来，用户自然来。广告是放大器，产品没验证前放大只会放大亏损。","（内容选题）我帮【客户】解决了【问题】，过程是，踩的坑是。","每周发一篇真实过程；客户案例先征得同意；数据不好先改产品，别加预算"],
+["成本核算：接口、服务器、你的时间","算清三笔账：模型接口费、服务器域名费、你的时间。时间最贵，忽略它会让你以为在赚钱，其实在打工。","（成本表）月接口费 + 月服务器费 + 我的小时数 × 我的时薪 = 真实月成本","每月算一次；单个用户成本算清；成本涨得比收入快就优化或调价"],
+["什么时候该停？止损标准","开始前先定止损：多久没客户、亏多少、试几个渠道。定了标准，停的时候不纠结，继续的时候不盲目。","（止损模板）到【日期】，若付费用户少于且试过【渠道】，就停或换方向。","标准写下来再开工；到期按标准执行；停掉的经验记下来，下个产品用"],
+["从副业到小生意的下一步","验证有人付费后，下一步是稳定：交付标准化、支持有边界、收入可预期。先做小而稳，再想做大。","（自查）交付能标准化吗？支持每天占我多久？收入连续三个月稳定吗？","先标准化交付和支持；给自己定工作时间上限；稳定后再考虑扩功能或招人"]
+]}
+];
+var QUIZ=[
+{q:"打开 AI，你的第一反应是？",opts:[["不知道问什么，问完觉得没用",0],["会问问题，能拿到一些参考",1],["每天用，已经离不开",2]]},
+{q:"让 AI 帮你干活，结果通常是？",opts:[["只聊过天，没交过活",0],["能写邮件、帖子，但要大改",1],["能稳定交出能直接用的成品",2]]},
+{q:"Agent 和自动化，你到哪一步了？",opts:[["没听过，或听过不敢碰",0],["知道 Claude Code / n8n 这些，但没真正用过",1],["用 Agent 改过文件，或搭过自动流程",2]]},
+{q:"搭 BOT 或做产品，你想过吗？",opts:[["没想过，先把 AI 用起来再说",0],["想搭个 BOT 替我值班",1],["已经搭过 BOT，或想把它做成产品卖",2]]}
+];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2200);}
+function copyText(text,msg){
+function done(){toast(msg||"已复制，粘贴就能用");}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+else fallback();
+function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){toast("复制失败，请长按手动复制");}document.body.removeChild(ta);}
+}
+/* quiz */
+var quizStep=0,quizScore=0,quizHistory=[];
+function renderQuiz(){
+var box=document.getElementById("quizBody");
+if(quizStep>=QUIZ.length){
+var idx=quizScore<=1?0:quizScore<=3?1:quizScore<=5?2:quizScore===6?3:quizScore===7?4:5;
+var lv=LEVELS[idx];
+box.innerHTML='<div class="quiz-result"><div class="big">'+lv.id+'</div><h3>你现在在 '+lv.id+' · '+esc(lv.name)+'</h3><p>'+esc(lv.tagline)+' 从这一级开始学，不用从头来，也别跳级。</p><div class="row"><a class="btn btn-accent" href="#'+lv.id+'">进入 '+lv.id+' 开始学</a><button class="btn" type="button" id="quizRetry" style="color:var(--dark-ink);border-color:var(--dark-line)">重新测</button></div></div>';
+document.getElementById("quizRetry").addEventListener("click",function(){quizStep=0;quizScore=0;quizHistory=[];renderQuiz();});
+return;
+}
+var item=QUIZ[quizStep];
+var bars=QUIZ.map(function(_,i){return '<i class="'+(i<quizStep?"done":"")+'"></i>';}).join("");
+box.innerHTML='<div class="quiz-progress" aria-hidden="true">'+bars+'</div><p class="quiz-q">第 '+(quizStep+1)+' / 4 题：'+esc(item.q)+'</p><div class="quiz-opts">'+
+item.opts.map(function(o,i){return '<button class="quiz-opt" type="button" data-score="'+o[1]+'">'+esc(o[0])+'</button>';}).join("")+'</div>'+
+(quizStep>0?'<button class="quiz-back" type="button" id="quizBack">← 上一题</button>':"");
+Array.prototype.forEach.call(box.querySelectorAll(".quiz-opt"),function(btn){
+btn.addEventListener("click",function(){var s=parseInt(btn.getAttribute("data-score"),10);quizHistory.push(s);quizScore+=s;quizStep++;renderQuiz();});
+});
+var back=document.getElementById("quizBack");
+if(back)back.addEventListener("click",function(){quizScore-=quizHistory.pop();quizStep--;renderQuiz();});
+}
+/* ladder */
+function renderLadder(){
+document.getElementById("ladderList").innerHTML=LEVELS.map(function(lv){
+return '<a class="rung" href="#'+lv.id+'"><span class="rung-badge" style="background:'+lv.color+'">'+lv.id+'</span><span><h3>'+lv.id+' · '+esc(lv.name)+'</h3><p class="tagline">'+esc(lv.tagline)+'</p><span class="rung-meta"><span class="meta-chip">11 篇内容</span><span class="meta-chip">'+esc(lv.planTitle.split("（")[0])+'</span><span class="meta-chip">学完：'+esc(lv.outcome.split("：")[0].split("，")[0])+'</span></span></span><span class="rung-cta">进入这一级 →</span></a>';
+}).join("");
+}
+/* views */
+function show(view){
+document.getElementById("view-home").hidden=view!=="home";
+document.getElementById("view-level").hidden=view!=="level";
+document.getElementById("view-article").hidden=view!=="article";
+}
+function levelById(id){for(var i=0;i<LEVELS.length;i++)if(LEVELS[i].id===id)return LEVELS[i];return null;}
+function renderLevel(lv){
+var idx=LEVELS.indexOf(lv),next=LEVELS[idx+1];
+var html='<div class="crumb"><a href="#top" data-home>首页</a><span>›</span><span>'+lv.id+' · '+esc(lv.name)+'</span></div>';
+html+='<div class="level-hero" style="background:'+lv.color+'"><div class="lv">'+lv.id+' / L0–L5</div><h2>'+lv.id+' · '+esc(lv.name)+'</h2><p>'+esc(lv.tagline)+'</p></div>';
+if(lv.risk)html+='<div class="risk-box"><b>先说清风险。</b> '+esc(lv.risk)+'</div>';
+html+='<div class="level-cols">'
++'<div class="panel"><h3>给谁学</h3><p>'+esc(lv.who)+'</p></div>'
++'<div class="panel"><h3>学完能做出什么</h3><p>'+esc(lv.outcome)+'</p></div>'
++'<div class="panel"><h3>学习目标</h3><ul>'+lv.goals.map(function(g){return "<li>"+esc(g)+"</li>";}).join("")+'</ul></div></div>';
+html+='<div class="panel wide"><h3>内容列表（11 篇）</h3><p style="margin-bottom:16px">每篇开头先给直接答案，带能复制的提示词或命令。按顺序学效果最好，也可以先挑你最痛的那篇。</p><div class="article-list">'
++lv.articles.map(function(a,i){return '<a class="article-item" href="#'+lv.id+'/'+(i+1)+'"><span class="no">'+lv.id+"."+(i+1)+'</span><span><b>'+esc(a[0])+'</b><span>'+esc(a[1].slice(0,42))+'…</span></span></a>';}).join("")
++'</div></div>';
+html+='<div class="level-cols" style="grid-template-columns:1.2fr.8fr" id="levelPlanExam">'
++'<div class="panel"><h3>'+esc(lv.planTitle)+'</h3><ul class="plan-list">'+lv.plan.map(function(p){return '<li><span class="when">'+esc(p[0])+'</span><span>'+esc(p[1])+'</span></li>';}).join("")+'</ul></div>'
++'<div class="panel"><h3>考核：过关标准</h3><ul class="exam-list">'+lv.exam.map(function(e){return '<li><span class="exam-box" aria-hidden="true"></span><span>'+esc(e)+'</span></li>';}).join("")+'</ul><p style="margin-top:14px">四项都做到，再进下一级。做不到的那项，回到对应文章重做一遍。</p></div></div>';
+html+='<div class="panel wide"><h3>这一级用到的工具</h3><p style="margin-bottom:16px"><span class="ad-tag">#ad</span> 工具位为联盟推广位，标注状态如下。先用免费版跑通，不编造价格和评分。</p><div class="tool-slots">'
++lv.tools.map(function(t){return '<div class="tool-slot"><h4>'+esc(t[0])+'</h4><p>'+esc(t[1])+'</p><span class="link-state">联盟链接待接入</span></div>';}).join("")
++'</div></div>';
+if(next){
+html+='<div class="next-level"><div><h3>下一级：'+next.id+' · '+esc(next.name)+'</h3><p>'+esc(next.tagline)+' 考核四项都过关了，就往上爬一级。</p></div><a class="btn btn-accent" href="#'+next.id+'">进入 '+next.id+' →</a></div>';
+}else{
+html+='<div class="next-level"><div><h3>你已经在梯子顶端了</h3><p>L5 之后没有下一级，只有把产品做稳、做久。回到自测，看看你现在站在哪。</p></div><a class="btn btn-accent" href="#quiz" data-home-scroll="quiz">重新自测</a></div>';
+}
+document.getElementById("levelBody").innerHTML=html;
+var pe=document.getElementById("levelPlanExam");
+if(window.innerWidth<=860)pe.style.gridTemplateColumns="1fr";
+show("level");window.scrollTo(0,0);
+}
+function renderArticle(lv,n){
+var a=lv.articles[n-1];if(!a){renderLevel(lv);return;}
+var steps=a[3].split("；");
+var html='<div class="crumb"><a href="#top" data-home>首页</a><span>›</span><a href="#'+lv.id+'">'+lv.id+' · '+esc(lv.name)+'</a><span>›</span><span>第 '+n+' 篇</span></div>';
+html+='<article class="reader"><div class="post-meta"><span class="cat">'+lv.id+' · '+esc(lv.name)+'</span><span>第 '+n+' / 11 篇</span><span>样品站内容</span></div>';
+html+='<h2>'+esc(a[0])+'</h2>';
+html+='<p class="mini-disclosure"><span class="ad-tag">#ad</span><span>本文含联盟推广位（联盟链接待接入）；通过链接购买我们可能获得佣金，你的价格不变。工具先用免费版，不编造价格和评分。</span></p>';
+html+='<div class="direct-answer"><b>直接答案</b><p>'+esc(a[1])+'</p></div>';
+html+='<h3>能复制的提示词 / 命令</h3><div class="prompt-box"><div class="pb-head"><b>复制后把换成你的情况</b><button class="btn btn-accent" type="button" id="copyPrompt">一键复制</button></div><pre id="promptText">'+esc(a[2])+'</pre></div>';
+html+='<h3>照着做（3 步）</h3><ol class="steps-list">'+steps.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+'</ol>';
+html+='<h3>这一级用到的工具</h3><p>'+esc(lv.tools[0][0])+'：'+esc(lv.tools[0][1])+' <span class="link-state">联盟链接待接入</span></p>';
+if(lv.id==="L4")html+='<div class="risk-box" style="margin-top:18px"><b>风险提示。</b> '+esc(lv.risk)+'</div>';
+html+='<div class="reader-nav">';
+html+=n>1?'<a class="btn btn-ghost" href="#'+lv.id+'/'+(n-1)+'">← 上一篇</a>':'<a class="btn btn-ghost" href="#'+lv.id+'">← 回 '+lv.id+' 目录</a>';
+html+='<a class="btn btn-ghost" href="#'+lv.id+'">'+lv.id+' 全部 11 篇</a>';
+html+=n<lv.articles.length?'<a class="btn btn-primary" href="#'+lv.id+'/'+(n+1)+'">下一篇 →</a>':'<a class="btn btn-primary" href="#'+lv.id+'">学完本级，看考核 →</a>';
+html+='</div></article>';
+document.getElementById("articleBody").innerHTML=html;
+document.getElementById("copyPrompt").addEventListener("click",function(){copyText(a[2],"提示词已复制，去粘贴使用");});
+show("article");window.scrollTo(0,0);
+}
+/* routing
+   Navigation is driven by JS click handling, NOT by the browser's default
+   anchor/hash jump: inside the Muse shell's embedded webview that default
+   jump is intercepted, so hash-only links appeared dead. We preventDefault
+   every internal link and render the target view directly; the hash is
+   synced best-effort via the History API (it may throw in a sandboxed
+   frame, which is fine — the view has already changed). */
+var currentRoute=null;
+function scrollTopNow(){
+try{window.scrollTo({top:0,left:0,behavior:"instant"});}
+catch(e){window.scrollTo(0,0);}
+}
+function syncHash(h){
+if(location.hash==="#"+h)return;
+try{history.pushState(null,"","#"+h);}
+catch(e){try{history.replaceState(null,"","#"+h);}catch(e2){/* sandboxed frame: view already switched */}}
+}
+function markCurrentNav(h){
+var m=h.match(/^(L[0-5])/);
+Array.prototype.forEach.call(document.querySelectorAll("nav .links a.lv"),function(a){
+if(m&&a.getAttribute("href")==="#"+m[1])a.setAttribute("aria-current","page");
+else a.removeAttribute("aria-current");
+});
+}
+function navigate(h,push){
+h=String(h||"").replace(/^#/,"");
+currentRoute=h;
+var m=h.match(/^(L[0-5])(?:\/(\d+))?$/);
+if(m){
+var lv=levelById(m[1]);
+if(m[2]){renderArticle(lv,parseInt(m[2],10));document.title=lv.id+" 第 "+m[2]+" 篇 · AI 怎么用";}
+else{renderLevel(lv);document.title=lv.id+" · "+lv.name+" · AI 怎么用";}
+scrollTopNow();
+}else{
+var wasHome=!document.getElementById("view-home").hidden;
+show("home");
+document.title="AI 怎么用 · 从不会到会搭 BOT 的爬梯子（L0–L5）";
+if(h&&h!=="top"){
+var el=document.getElementById(h);
+if(el){
+/* Coming from a level/article view, land on the section immediately;
+   a long smooth scroll across the whole home page looks like no jump. */
+var behavior=wasHome?"smooth":"instant";
+setTimeout(function(){
+try{el.scrollIntoView({behavior:behavior,block:"start"});}
+catch(e){el.scrollIntoView();}
+},30);
+}
+else scrollTopNow();
+}else scrollTopNow();
+}
+markCurrentNav(h);
+if(push)syncHash(h||"top");
+}
+function route(){
+var h=location.hash.replace(/^#/,"");
+if(h===currentRoute)return;
+navigate(h,false);
+}
+window.addEventListener("hashchange",route);
+window.addEventListener("popstate",route);
+document.addEventListener("click",function(e){
+var cp=e.target.closest?e.target.closest("[data-copy]"):null;
+if(cp){var el=document.getElementById(cp.getAttribute("data-copy"));if(el)copyText(el.textContent,"模板已复制");}
+var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+if(!a)return;
+if(e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+e.preventDefault();
+var h=a.getAttribute("href").slice(1);
+try{h=decodeURIComponent(h);}catch(err){}
+navigate(h,true);
+});
+renderQuiz();renderLadder();route();
+</script>
+</body>
+</html>
