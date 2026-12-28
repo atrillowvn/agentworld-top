@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Word Adventure — the L1 Word Game (Play + Build It) | agentworld.top</title><meta name="description" content="A playable word game in your browser: guess meanings, pick the right sentence, score points — then build the same game yourself, step by step."><link rel="canonical" href="https://agentworld.top/l1/game-word/"><link rel="alternate" hreflang="en" href="https://agentworld.top/l1/game-word/"><link rel="alternate" hreflang="zh-CN" href="https://agentworld.top/cn/l1/game-word/"><link rel="alternate" hreflang="x-default" href="https://agentworld.top/l1/game-word/"><meta property="og:type" content="website"><meta property="og:title" content="Word Adventure — the L1 Word Game (Play + Build It) | agentworld.top"><meta property="og:description" content="A playable word game in your browser: guess meanings, pick the right sentence, score points — then build the same game yourself, step by step."><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;color:#14201a;background:#f2f5f1}
+a{color:#0c5c3f}header{background:#0e1a14;color:#eef5ee;padding:14px 0}header .w,main,footer .w{max-width:860px;margin:0 auto;padding:0 18px}
+header a{color:#eef5ee;text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+nav .brand{font-weight:800;font-size:18px;margin-right:8px}nav .lang{margin-left:auto;font-weight:700}
+nav .lang a{border:1px solid #35a874;border-radius:999px;padding:3px 10px}nav .lang a.on{background:#e8ff47;color:#14201a;border-color:#e8ff47}
+main{padding:28px 18px 60px}.card{background:#fff;border:1px solid #d7e0d3;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 6px 20px rgba(20,32,26,.06)}
+h1{font-size:30px;line-height:1.25;margin:6px 0 10px}h2{font-size:22px;margin:26px 0 8px}h3{font-size:18px;margin:18px 0 6px}
+.pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
+.pain-grid a{display:block;background:#fff;border:1px solid #d7e0d3;border-radius:14px;padding:14px;text-decoration:none;color:#14201a}
+.pain-grid a b{display:block;font-size:16px;margin-bottom:4px}.pain-grid a span{color:#54655a;font-size:14px}
+.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.levels a{display:block;background:#fff;border:1px solid #d7e0d3;border-radius:14px;padding:14px;text-decoration:none;color:#14201a}
+pre{background:#0e1a14;color:#e8ff47;border-radius:12px;padding:14px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:14px}
+.copy{float:right;background:#e8ff47;border:0;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer}
+.warn{background:#fff6d6;border:1px solid #e8d488;border-radius:12px;padding:14px;margin:14px 0}
+.disc{font-size:13px;color:#54655a;border-top:1px solid #d7e0d3;padding-top:10px;margin-top:22px}
+.crumb{font-size:14px;color:#54655a}.crumb a{color:#54655a}
+ul,ol{padding-left:22px}li{margin:4px 0}footer{background:#0e1a14;color:#a9bcae;padding:22px 0;font-size:14px}
+footer a{color:#eef5ee}.quiz button{display:block;width:100%;text-align:left;background:#fff;border:1px solid #d7e0d3;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;font-size:15px}
+#rp{position:fixed;top:0;left:0;height:4px;background:#35a874;width:0;z-index:9999}
+.readtime,.progress{font-size:14px;color:#54655a}
+.nextbox{background:#0e1a14;color:#eef5ee;border-radius:16px;padding:18px;margin:24px 0}
+.nextbox a{color:#e8ff47;font-weight:700;text-decoration:none;font-size:17px}
+.nextbox .back{font-size:14px}.nextbox .back a{color:#a9bcae;font-weight:400}
+.comic{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.panel{background:#fff;border:1px solid #d7e0d3;border-radius:14px;padding:10px}
+.panel svg{width:100%;height:auto;display:block}
+.bubble{background:#eef7f0;border:1px solid #bcd8c6;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:14px}
+.tryit{background:#fffbe8;border:1px solid #e8d488;border-radius:12px;padding:14px;margin:14px 0}
+.game button{display:block;width:100%;text-align:left;background:#fff;border:1px solid #d7e0d3;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;font-size:15px}
+.game button:disabled{cursor:default;opacity:.75}
+.featured{background:#eef7f0;border:1px solid #bcd8c6;border-radius:14px;padding:14px;margin:14px 0}
+@media(max-width:640px){.pain-grid,.levels{grid-template-columns:1fr}h1{font-size:25px}main{padding:20px 14px 48px}.comic{grid-template-columns:1fr}}</style></head><body><header><div class="w"><nav><a class="brand" href="../../index.html">How to Use AI</a><a href="../../l0/index.html">L0 · Kindergarten</a><a href="../../l1/index.html">L1 · Elementary School</a><a href="../../l2/index.html">L2 · Middle School</a><a href="../../l3/index.html">L3 · High School</a><a href="../../l4/index.html">L4 · University</a><a href="../../l5/index.html">L5 · Society / Future Research</a><span class="lang"><a class="on" href="#">EN</a> <a href="../../cn/l1/game-word/index.html">中文</a></span></nav></div></header><main><p class="crumb"><a href="../index.html">Home</a> / <a href="../index.html">L1 · Elementary School</a> / Word game</p>
+<h1>Word Adventure — the L1 Word Game</h1>
+<p class="progress">L1 · Elementary School · Game 1 of 3 · about 5–10 minutes · no login, no install</p>
+<p>6 words, 2 questions each, 10 points per correct answer. No login, no install — about 5–10 minutes. The game gives you the word; you guess the meaning, then pick the sentence that uses it correctly.</p>
+<div class="card game" id="game"></div>
+<script>
+var WORDS = [["brave", "not afraid to do something hard or scary", ["always the fastest runner", "someone who never speaks"], "She was brave and spoke up for her friend.", ["He was brave and hid under the bed all day.", "The brave cake tasted very sweet."]], ["curious", "wanting to learn or know more", ["tired and sleepy", "angry and loud"], "The curious child asked why the sky is blue.", ["The curious child refused to ask any questions.", "She was curious, so she closed the book."]], ["patient", "able to wait calmly without getting upset", ["always in a hurry", "good at running fast"], "The patient gardener waited for the seeds to grow.", ["The patient gardener pulled the seeds up every hour.", "He was patient, so he shouted at the clock."]], ["journey", "a long trip from one place to another", ["a small room in a house", "a kind of food"], "Their journey across the mountains took three days.", ["She put her journey in the fridge.", "The journey tasted like chocolate."]], ["invent", "to make something new for the first time", ["to break something on purpose", "to copy someone else's work"], "She wants to invent a robot that waters plants.", ["He invented the homework by hiding it.", "They invented a new way to lose their keys."]], ["wonder", "a feeling of surprise and delight; to think about something with curiosity", ["a feeling of being bored", "a loud noise"], "We looked at the stars in wonder.", ["We looked at the stars in wonder and fell asleep at once.", "The wonder was too heavy to carry."]]];
+var UI = {"intro": "6 words, 2 questions each, 10 points per correct answer. No login, no install — about 5–10 minutes. The game gives you the word; you guess the meaning, then pick the sentence that uses it correctly.", "q_mean": "What does “{w}” mean?", "q_sent": "Which sentence uses “{w}” correctly?", "correct": "Correct! +10 points.", "wrong": "Not quite. The right answer is: ", "next": "Next →", "finish": "Finish", "score": "Your score: {s} / 120", "learned": "What you learned: you practised reading a word, guessing its meaning from the choices, and checking which sentence really uses it — the same 3 steps you use when you ask AI anything. Words in this round: {words}.", "again": "Play again", "round": "Word {i} of 6"};
+var qi = 0, score = 0, phase = 0;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function questions(){
+  var qs = [];
+  WORDS.forEach(function(w){
+    qs.push({w:w[0], q:UI.q_mean.replace('{w}',w[0]), opts:shuffle([w[1],w[2][0],w[2][1]]), ans:w[1]});
+    qs.push({w:w[0], q:UI.q_sent.replace('{w}',w[0]), opts:shuffle([w[3],w[4][0],w[4][1]]), ans:w[3]});
+  });
+  return qs;
+}
+var QS = questions();
+function render(){
+  var box = document.getElementById('game');
+  if(qi >= QS.length){
+    var words = WORDS.map(function(w){return w[0];}).join('、');
+    box.innerHTML = '<h3>'+UI.score.replace('{s}',score)+'</h3><p>'+UI.learned.replace('{words}',words)+'</p><button onclick="restart()">'+UI.again+'</button>';
+    return;
+  }
+  var q = QS[qi];
+  var wordNo = Math.floor(qi/2)+1;
+  var h = '<p class="progress">'+UI.round.replace('{i}',wordNo)+' · Score: '+score+'</p><p><b>'+q.q+'</b></p>';
+  q.opts.forEach(function(o,i){
+    h += '<button onclick="answer('+i+')">'+o+'</button>';
+  });
+  h += '<p id="fb"></p>';
+  box.innerHTML = h;
+}
+function answer(i){
+  var q = QS[qi];
+  var fb = document.getElementById('fb');
+  var btns = document.querySelectorAll('#game button');
+  btns.forEach(function(b){b.disabled = true;});
+  if(q.opts[i] === q.ans){ score += 10; fb.textContent = UI.correct; }
+  else { fb.textContent = UI.wrong + q.ans; }
+  var last = (qi === QS.length-1);
+  fb.innerHTML += ' <button onclick="nextq()">'+(last?UI.finish:UI.next)+'</button>';
+}
+function nextq(){ qi++; render(); }
+function restart(){ qi = 0; score = 0; QS = questions(); render(); }
+render();
+</script>
+<div class="tryit"><h2>Want new words? Ask AI</h2><p>Finished the round? Ask AI for 6 new words and play again with them:</p>
+<button class="copy" onclick="copyText('try2',this)">Copy</button><pre id="try2">Give me 6 new English words for a 7-year-old, with the meaning of each word and one example sentence. Make them about nature and animals. For each word, also give 2 wrong meanings I can use as trick options.</pre></div>
+<h2>How to build this game yourself (reproducible guide)</h2>
+<p><b>What you will make:</b> this exact word game — a page that shows a word, asks what it means, then asks which sentence uses it correctly, and gives a score at the end.</p>
+<div class="card"><svg viewBox="0 0 320 170" role="img" aria-label="What the finished game looks like"><rect width="320" height="170" fill="#fff" stroke="#14201a" stroke-width="2" rx="10"/><text x="20" y="30" font-size="15" font-weight="bold" fill="#14201a">Word 1 of 6 · Score: 20</text><text x="20" y="58" font-size="14" fill="#14201a">What does "brave" mean?</text><rect x="20" y="70" width="280" height="24" rx="6" fill="#eef7f0" stroke="#35a874" stroke-width="2"/><text x="30" y="87" font-size="12" fill="#14201a">not afraid to do something hard or scary</text><rect x="20" y="100" width="280" height="24" rx="6" fill="#fff" stroke="#d7e0d3"/><text x="30" y="117" font-size="12" fill="#54655a">always the fastest runner</text><rect x="20" y="130" width="280" height="24" rx="6" fill="#fff" stroke="#d7e0d3"/><text x="30" y="147" font-size="12" fill="#54655a">someone who never speaks</text></svg><p><b>What it looks like when it works:</b> one word at the top, three answer buttons below it, your score in the corner. Click an answer and it tells you right away whether you were correct.</p></div>
+<h3>What you need before you start</h3>
+<ul><li>A browser (any — tested in Chrome on 2026-12-28)</li><li>A free AI chat account (ChatGPT, Claude or Gemini — free version is enough)</li><li>A text editor (Notepad on Windows, TextEdit on Mac) and 30 minutes</li><li>Cost: $0. No account, no server, no install.</li></ul>
+<h3>Step by step</h3>
+<ol>
+<li><b>Ask AI to build it.</b> Copy the prompt below into your AI chat and send it.<br><button class="copy" onclick="copyText('bp1',this)">Copy</button><pre id="bp1">Build me a word quiz game as ONE single HTML file. 6 words. For each word, ask 2 questions: (1) what does the word mean — 3 choices, 1 correct; (2) which sentence uses the word correctly — 3 choices, 1 correct. 10 points per correct answer, show the score, and at the end show the total score and a "what you learned" line. Words: brave, curious, patient, journey, invent, wonder. Put all the CSS and JavaScript inside the same file. No login, no external files.</pre><p><b>What you should see:</b> AI replies with one HTML file, or a code block you can save. It should say it has 6 words and 12 questions.</p></li>
+<li><b>Save it.</b> Save the file as <code>game.html</code> on your Desktop.<p><b>What you should see:</b> a file called <code>game.html</code>, roughly 5–15 KB.</p></li>
+<li><b>Open it.</b> Double-click <code>game.html</code> — it opens in your browser.<p><b>What you should see:</b> the first word and three answer buttons. No blank page.</p></li>
+<li><b>Play one full round.</b> Answer all 12 questions.<p><b>What you should see:</b> a final score out of 120 and a "what you learned" line.</p></li>
+<li><b>Change the words.</b> Ask AI: "Replace the 6 words with words about animals, keep the same format." Save and open again.<p><b>What you should see:</b> the same game, new words.</p></li>
+</ol>
+<h3>Verification checklist</h3>
+<ul><li>Open <code>game.html</code> — the first question appears, no blank page.</li><li>Click a wrong answer — it shows the correct answer, and the score does not go up.</li><li>Click a right answer — it says "Correct! +10 points" and the score goes up by 10.</li><li>Finish all 12 questions — the final screen shows your score out of 120 and the words you played with.</li><li>Click "Play again" — a new round starts at 0 points.</li></ul>
+<h3>Common errors (seen while building this page, 2026-12-28)</h3>
+<ul><li><b>Blank page, nothing shows.</b> The JavaScript has a syntax error — usually a missing <code>}</code> or a quote that was never closed. Fix: ask AI "the page is blank, find the JavaScript error and give me the fixed file". Check the browser console (F12 → Console) for the line number.</li><li><b>Buttons do nothing when clicked.</b> The script ran before the game box existed on the page. Fix: the <code>&lt;script&gt;</code> must come <i>after</i> the <code>&lt;div id="game"&gt;</code> in the file, or the code must wait for the page to load.</li><li><b>Score never goes up.</b> The score variable is reset on every question, or the answer check compares the wrong things. Fix: the score must live outside the question function, and the check must compare the clicked option with the stored correct answer.</li><li><b>AI gives you three separate files.</b> It split HTML, CSS and JavaScript apart. Fix: reply "put everything in ONE single HTML file, CSS in a &lt;style&gt; tag and JavaScript in a &lt;script&gt; tag".</li></ul>
+<p><b>Tested on 2026-12-28</b> with a plain browser (no server, no install). Re-tested monthly; if a step stops working, this guide will be marked "needs update".</p>
+<p><b>Next:</b> <a href="../write-email-send-as-is/">L1 article 1: Write an Email You Can Send As-Is</a> · <a href="../">Back to L1 · Elementary School</a></p>
+<p class="disc">#ad — Affiliate disclosure: some tool slots on this site are affiliate placements. If you buy through an affiliate link, we may earn a commission at no extra cost to you. Tool slots marked "affiliate link not yet connected" have no affiliate link yet — no commission is earned from them.</p>
+<script>function copyText(id,btn){var t=document.getElementById(id);if(navigator.clipboard){navigator.clipboard.writeText(t.innerText);btn.textContent='Copied';}}</script></main><footer><div class="w"><a href="../../about/index.html">About</a> · <a href="../../contact/index.html">Contact</a> · <a href="../../disclosure/index.html">Affiliate Disclosure</a><br>Some tool slots on this site are affiliate placements, marked #ad or "affiliate link not yet connected". A trading BOT only sends alerts — it never places orders, and this site never promises returns.<br>© 2026 agentworld.top · Content as of 2026-12-28; Agent content is reviewed monthly.</div></footer><div id="rp"></div><script>window.addEventListener("scroll",function(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;document.getElementById("rp").style.width=(m>0?h.scrollTop/m*100:0)+"%";});</script></body></html>
