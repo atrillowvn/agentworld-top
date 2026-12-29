@@ -36,7 +36,7 @@ footer a{color:#eef5ee}.quiz button{display:block;width:100%;text-align:left;bac
 <div class="card game" id="game"></div>
 <script>
 var WORDS = [["勇敢", "不怕困难，敢于去做", ["跑得最快的人", "从来不说话的人"], "她勇敢地站出来为朋友说话。", ["他很勇敢，整天躲在床底下。", "这个勇敢的蛋糕吃起来很甜。"]], ["好奇", "很想知道、很想了解", ["很累、很想睡觉", "很生气、很大声"], "好奇的孩子问，天空为什么是蓝色的。", ["好奇的孩子一个问题也不肯问。", "她很好奇，于是把书合上了。"]], ["耐心", "能安静地等待，不着急、不生气", ["总是匆匆忙忙", "跑步特别快"], "有耐心的园丁等着种子发芽。", ["有耐心的园丁每小时把种子拔出来看一次。", "他很有耐心，于是对着时钟大喊。"]], ["旅行", "到远处去游玩、走走看看", ["房子里的一间小屋子", "一种好吃的东西"], "他们翻过群山的旅行走了三天。", ["她把旅行放进了冰箱。", "这趟旅行吃起来像巧克力。"]], ["发明", "第一次做出新的东西", ["故意把东西弄坏", "照抄别人的东西"], "她想发明一个会浇花的机器人。", ["他发明了藏作业的新办法。", "他们发明了弄丢钥匙的新办法。"]], ["惊奇", "又惊讶又喜欢的感觉；带着好奇去想一件事", ["觉得很无聊", "一种很大的声音"], "我们惊奇地望着满天星星。", ["我们惊奇地望着星星，马上就睡着了。", "这份惊奇太重了，搬不动。"]]];
-var UI = {"intro": "6 个词，每个词 2 道题，答对一题得 10 分。不用登录，不用安装，大约 5–10 分钟。游戏给你一个词，你先猜意思，再选出用对这个词的句子。", "q_mean": "“{w}” 是什么意思？", "q_sent": "哪一句正确地用了“{w}”？", "correct": "答对了！+10 分。", "wrong": "差一点。正确答案是：", "next": "下一题 →", "finish": "看结果", "score": "你的得分：{s} / 120", "learned": "你学到了什么：你练了读词、从选项里猜意思、再检查哪个句子真的用对了——这 3 步，和你问 AI 任何问题时用的 3 步是一样的。本轮词语：{words}。", "again": "再玩一次", "round": "第 {i} 个词，共 6 个"};
+var UI = {"intro": "6 个词，每个词 2 道题，答对一题得 10 分。不用登录，不用安装，大约 5–10 分钟。游戏给你一个词，你先猜意思，再选出用对这个词的句子。", "q_mean": "“{w}” 是什么意思？", "q_sent": "哪一句正确地用了“{w}”？", "correct": "答对了！+10 分。", "wrong": "差一点。正确答案是：", "next": "下一题 →", "finish": "看结果", "score": "你的得分：{s} / 120", "learned": "你学到了什么：你练了读词、从选项里猜意思、再检查哪个句子真的用对了——这 3 步，和你问 AI 任何问题时用的 3 步是一样的。本轮词语：{words}。", "again": "再玩一次", "round": "第 {i} 个词，共 6 个", "score_label": "得分"};
 var qi = 0, score = 0, phase = 0;
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function questions(){
@@ -57,7 +57,7 @@ function render(){
   }
   var q = QS[qi];
   var wordNo = Math.floor(qi/2)+1;
-  var h = '<p class="progress">'+UI.round.replace('{i}',wordNo)+' · Score: '+score+'</p><p><b>'+q.q+'</b></p>';
+  var h = '<p class="progress">'+UI.round.replace('{i}',wordNo)+' · '+UI.score_label+': '+score+'</p><p><b>'+q.q+'</b></p>';
   q.opts.forEach(function(o,i){
     h += '<button onclick="answer('+i+')">'+o+'</button>';
   });
@@ -82,7 +82,7 @@ render();
 <button class="copy" onclick="copyText('try2',this)">复制</button><pre id="try2">给我 6 个适合 7 岁孩子的新词语，每个词写出意思和一个例句，主题是自然和动物。每个词再给 2 个错误的意思，我可以拿来当干扰选项。</pre></div>
 <h2>自己搭这个游戏（可复现教程）</h2>
 <p><b>你要做出来的东西：</b>就是上面这个词语游戏——页面上出现一个词，先问是什么意思，再问哪个句子用对了，最后给总分。</p>
-<div class="card"><svg viewBox="0 0 320 170" role="img" aria-label="What the finished game looks like"><rect width="320" height="170" fill="#fff" stroke="#14201a" stroke-width="2" rx="10"/><text x="20" y="30" font-size="15" font-weight="bold" fill="#14201a">Word 1 of 6 · Score: 20</text><text x="20" y="58" font-size="14" fill="#14201a">What does "brave" mean?</text><rect x="20" y="70" width="280" height="24" rx="6" fill="#eef7f0" stroke="#35a874" stroke-width="2"/><text x="30" y="87" font-size="12" fill="#14201a">not afraid to do something hard or scary</text><rect x="20" y="100" width="280" height="24" rx="6" fill="#fff" stroke="#d7e0d3"/><text x="30" y="117" font-size="12" fill="#54655a">always the fastest runner</text><rect x="20" y="130" width="280" height="24" rx="6" fill="#fff" stroke="#d7e0d3"/><text x="30" y="147" font-size="12" fill="#54655a">someone who never speaks</text></svg><p><b>做对了长什么样：</b>上面一个词，下面三个答案按钮，角落里是分数。点一个答案，马上告诉你对不对。</p></div>
+<div class="card"><svg viewBox="0 0 320 170" role="img" aria-label="做好的游戏长什么样"><rect width="320" height="170" fill="#fff" stroke="#14201a" stroke-width="2" rx="10"/><text x="20" y="30" font-size="15" font-weight="bold" fill="#14201a">第 1 个词，共 6 个 · 得分：20</text><text x="20" y="58" font-size="14" fill="#14201a">"勇敢"是什么意思？</text><rect x="20" y="70" width="280" height="24" rx="6" fill="#eef7f0" stroke="#35a874" stroke-width="2"/><text x="30" y="87" font-size="12" fill="#14201a">不怕困难，敢于去做</text><rect x="20" y="100" width="280" height="24" rx="6" fill="#fff" stroke="#d7e0d3"/><text x="30" y="117" font-size="12" fill="#54655a">跑得最快的人</text><rect x="20" y="130" width="280" height="24" rx="6" fill="#fff" stroke="#d7e0d3"/><text x="30" y="147" font-size="12" fill="#54655a">从来不说话的人</text></svg><p><b>做对了长什么样：</b>上面一个词，下面三个答案按钮，角落里是分数。点一个答案，马上告诉你对不对。</p></div>
 <h3>开始前要准备什么</h3>
 <ul><li>一个浏览器（任意，2026-12-28 在 Chrome 里测过）</li><li>一个免费 AI 聊天账号（ChatGPT、Claude 或 Gemini，免费版就够）</li><li>一个文本编辑器（Windows 记事本、Mac 文本编辑）和 30 分钟</li><li>费用：0 元。不用账号，不用服务器，不用安装。</li></ul>
 <h3>一步一步做</h3>
