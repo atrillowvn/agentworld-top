@@ -1,35 +1,45 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>词语大冒险——L1 词语游戏（能玩，也能自己搭）| agentworld.top</title><meta name="description" content="能在浏览器里直接玩的词语游戏：猜意思、选对句子、得分——然后照着步骤，自己把这个游戏搭出来。"><link rel="canonical" href="https://agentworld.top/cn/l1/game-word/"><link rel="alternate" hreflang="en" href="https://agentworld.top/l1/game-word/"><link rel="alternate" hreflang="zh-CN" href="https://agentworld.top/cn/l1/game-word/"><link rel="alternate" hreflang="x-default" href="https://agentworld.top/l1/game-word/"><meta property="og:type" content="website"><meta property="og:title" content="词语大冒险——L1 词语游戏（能玩，也能自己搭）| agentworld.top"><meta property="og:description" content="能在浏览器里直接玩的词语游戏：猜意思、选对句子、得分——然后照着步骤，自己把这个游戏搭出来。"><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;color:#14201a;background:#f2f5f1}
-a{color:#0c5c3f}header{background:#0e1a14;color:#eef5ee;padding:14px 0}header .w,main,footer .w{max-width:860px;margin:0 auto;padding:0 18px}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>词语大冒险——L1 词语游戏（能玩，也能自己搭）| agentworld.top</title><meta name="description" content="能在浏览器里直接玩的词语游戏：猜意思、选对句子、得分——然后照着步骤，自己把这个游戏搭出来。"><link rel="canonical" href="https://agentworld.top/cn/l1/game-word/"><link rel="alternate" hreflang="en" href="https://agentworld.top/l1/game-word/"><link rel="alternate" hreflang="zh-CN" href="https://agentworld.top/cn/l1/game-word/"><link rel="alternate" hreflang="x-default" href="https://agentworld.top/l1/game-word/"><meta property="og:type" content="website"><meta property="og:title" content="词语大冒险——L1 词语游戏（能玩，也能自己搭）| agentworld.top"><meta property="og:description" content="能在浏览器里直接玩的词语游戏：猜意思、选对句子、得分——然后照着步骤，自己把这个游戏搭出来。"><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:18px;line-height:1.85;color:#1d2620;background:#faf7f0}
+a{color:#0b5c3e}header{background:#0e1a14;color:#eef5ee;padding:14px 0}header .w,main,footer .w{max-width:880px;margin:0 auto;padding:0 20px}
 header a{color:#eef5ee;text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-nav .brand{font-weight:800;font-size:18px;margin-right:8px}nav .lang{margin-left:auto;font-weight:700}
+nav .brand{font-weight:800;font-size:19px;margin-right:8px}nav .lang{margin-left:auto;font-weight:700}
 nav .lang a{border:1px solid #35a874;border-radius:999px;padding:3px 10px}nav .lang a.on{background:#e8ff47;color:#14201a;border-color:#e8ff47}
-main{padding:28px 18px 60px}.card{background:#fff;border:1px solid #d7e0d3;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 6px 20px rgba(20,32,26,.06)}
-h1{font-size:30px;line-height:1.25;margin:6px 0 10px}h2{font-size:22px;margin:26px 0 8px}h3{font-size:18px;margin:18px 0 6px}
+main{padding:32px 20px 64px}.card{background:#fff;border:1px solid #dfe4d6;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 6px 20px rgba(20,32,26,.06)}
+h1{font-size:36px;line-height:1.25;margin:8px 0 14px;letter-spacing:-.01em}h2{font-size:26px;line-height:1.35;margin:32px 0 10px;padding-left:12px;border-left:5px solid #35a874}h3{font-size:21px;line-height:1.4;margin:22px 0 8px}
+p{margin:10px 0}.article-wrap{max-width:720px;margin:0 auto}.article-wrap p,.article-wrap li{font-size:18px;line-height:1.9}
 .pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
-.pain-grid a{display:block;background:#fff;border:1px solid #d7e0d3;border-radius:14px;padding:14px;text-decoration:none;color:#14201a}
-.pain-grid a b{display:block;font-size:16px;margin-bottom:4px}.pain-grid a span{color:#54655a;font-size:14px}
-.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.levels a{display:block;background:#fff;border:1px solid #d7e0d3;border-radius:14px;padding:14px;text-decoration:none;color:#14201a}
-pre{background:#0e1a14;color:#e8ff47;border-radius:12px;padding:14px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:14px}
-.copy{float:right;background:#e8ff47;border:0;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer}
-.warn{background:#fff6d6;border:1px solid #e8d488;border-radius:12px;padding:14px;margin:14px 0}
-.disc{font-size:13px;color:#54655a;border-top:1px solid #d7e0d3;padding-top:10px;margin-top:22px}
-.crumb{font-size:14px;color:#54655a}.crumb a{color:#54655a}
-ul,ol{padding-left:22px}li{margin:4px 0}footer{background:#0e1a14;color:#a9bcae;padding:22px 0;font-size:14px}
-footer a{color:#eef5ee}.quiz button{display:block;width:100%;text-align:left;background:#fff;border:1px solid #d7e0d3;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;font-size:15px}
-#rp{position:fixed;top:0;left:0;height:4px;background:#35a874;width:0;z-index:9999}
-.readtime,.progress{font-size:14px;color:#54655a}
-.nextbox{background:#0e1a14;color:#eef5ee;border-radius:16px;padding:18px;margin:24px 0}
-.nextbox a{color:#e8ff47;font-weight:700;text-decoration:none;font-size:17px}
-.nextbox .back{font-size:14px}.nextbox .back a{color:#a9bcae;font-weight:400}
+.pain-grid a{display:block;background:#fff;border:1px solid #dfe4d6;border-radius:14px;padding:16px;text-decoration:none;color:#1d2620}
+.pain-grid a b{display:block;font-size:17px;margin-bottom:4px}.pain-grid a span{color:#54655a;font-size:15px;line-height:1.6}
+.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.levels a{display:block;background:#fff;border:1px solid #dfe4d6;border-radius:14px;padding:16px;text-decoration:none;color:#1d2620}
+.level-meta{display:block;margin-top:8px;font-size:14px;line-height:1.6;color:#54655a}
+.stats-strip{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.stat{flex:1 1 120px;background:#0e1a14;color:#eef5ee;border-radius:14px;padding:14px;text-align:center}.stat b{display:block;font-size:28px;line-height:1.2;color:#e8ff47}.stat span{font-size:14px;color:#c8d8cc}
+pre{background:#0e1a14;color:#e8ff47;border-radius:12px;padding:14px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.6}
+.copy{float:right;background:#e8ff47;border:0;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer;font-size:14px}
+.warn{background:#fff6d6;border:1px solid #e8d488;border-radius:12px;padding:16px;margin:16px 0}
+.disc{font-size:14px;color:#54655a;border-top:1px solid #dfe4d6;padding-top:10px;margin-top:24px;line-height:1.7}
+.crumb{font-size:15px;color:#54655a}.crumb a{color:#54655a}
+ul,ol{padding-left:24px}li{margin:6px 0}footer{background:#0e1a14;color:#a9bcae;padding:24px 0;font-size:15px;line-height:1.7}
+footer a{color:#eef5ee}.quiz button{display:block;width:100%;text-align:left;background:#fff;border:1px solid #dfe4d6;border-radius:12px;padding:13px;margin:8px 0;cursor:pointer;font-size:16px;line-height:1.6}
+#rp{position:fixed;top:0;left:0;height:5px;background:#35a874;width:0;z-index:9999}
+.readtime,.progress{font-size:15px;color:#54655a}
+.nextbox{background:#0e1a14;color:#eef5ee;border-radius:16px;padding:20px;margin:26px 0}
+.nextbox a{color:#e8ff47;font-weight:700;text-decoration:none;font-size:18px}
+.nextbox .back{font-size:15px}.nextbox .back a{color:#a9bcae;font-weight:400}
 .comic{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
-.panel{background:#fff;border:1px solid #d7e0d3;border-radius:14px;padding:10px}
+.panel{background:#fff;border:1px solid #dfe4d6;border-radius:14px;padding:10px}
 .panel svg{width:100%;height:auto;display:block}
-.bubble{background:#eef7f0;border:1px solid #bcd8c6;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:14px}
-.tryit{background:#fffbe8;border:1px solid #e8d488;border-radius:12px;padding:14px;margin:14px 0}
-.game button{display:block;width:100%;text-align:left;background:#fff;border:1px solid #d7e0d3;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;font-size:15px}
+.bubble{background:#eef7f0;border:1px solid #bcd8c6;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:15px;line-height:1.6}
+.tryit{background:#fffbe8;border:1px solid #e8d488;border-radius:12px;padding:16px;margin:16px 0}
+.game button{display:block;width:100%;text-align:left;background:#fff;border:1px solid #dfe4d6;border-radius:12px;padding:13px;margin:8px 0;cursor:pointer;font-size:16px}
 .game button:disabled{cursor:default;opacity:.75}
-.featured{background:#eef7f0;border:1px solid #bcd8c6;border-radius:14px;padding:14px;margin:14px 0}
-@media(max-width:640px){.pain-grid,.levels{grid-template-columns:1fr}h1{font-size:25px}main{padding:20px 14px 48px}.comic{grid-template-columns:1fr}}</style></head><body><header><div class="w"><nav><a class="brand" href="../../../cn/index.html">AI 怎么用</a><a href="../../../cn/l0/index.html">L0 · 幼儿园</a><a href="../../../cn/l1/index.html">L1 · 小学</a><a href="../../../cn/l2/index.html">L2 · 初中</a><a href="../../../cn/l3/index.html">L3 · 高中</a><a href="../../../cn/l4/index.html">L4 · 大学</a><a href="../../../cn/l5/index.html">L5 · 社会 / 未来研究</a><span class="lang"><a href="../../../l1/game-word/index.html">EN</a> <a class="on" href="#">中文</a></span></nav></div></header><main><p class="crumb"><a href="../../index.html">首页</a> / <a href="../index.html">L1 · 小学</a> / 词语游戏</p>
+.featured{background:#eef7f0;border:1px solid #bcd8c6;border-radius:14px;padding:16px;margin:16px 0}
+.answer-card{background:#eef7f0;border:1px solid #bcd8c6;border-left:6px solid #35a874;border-radius:14px;padding:18px;margin:16px 0;font-size:19px;line-height:1.85}
+.comic-chain{margin:20px 0}.comic-step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:2px solid #14201a;border-radius:18px;padding:16px;box-shadow:4px 4px 0 #14201a}
+.step-num{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#e8ff47;color:#14201a;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #14201a;margin-top:4px}
+.comic-step .panel{flex:0 0 200px;border:0;padding:0}.comic-step .panel svg{border:2px solid #14201a;border-radius:12px}
+.step-text{flex:1;font-size:18px;line-height:1.85;margin:0;padding-top:6px}
+.chain-arrow{text-align:center;font-size:26px;line-height:1.2;color:#35a874;margin:2px 0}
+.chain-arrow span{display:inline-block;background:#e8ff47;border:2px solid #14201a;border-radius:50%;width:38px;height:38px;line-height:34px}
+@media(max-width:640px){body{font-size:17px}.pain-grid,.levels{grid-template-columns:1fr}h1{font-size:28px}h2{font-size:23px}main{padding:22px 14px 52px}.comic{grid-template-columns:1fr}.comic-step{flex-direction:column}.comic-step .panel{flex:none;width:100%}.step-text{padding-top:0}}</style></head><body><header><div class="w"><nav><a class="brand" href="../../../cn/index.html">AI 怎么用</a><a href="../../../cn/l0/index.html">L0 · 幼儿园</a><a href="../../../cn/l1/index.html">L1 · 小学</a><a href="../../../cn/l2/index.html">L2 · 初中</a><a href="../../../cn/l3/index.html">L3 · 高中</a><a href="../../../cn/l4/index.html">L4 · 大学</a><a href="../../../cn/l5/index.html">L5 · 社会 / 未来研究</a><span class="lang"><a href="../../../l1/game-word/index.html">EN</a> <a class="on" href="#">中文</a></span></nav></div></header><main><p class="crumb"><a href="../../index.html">首页</a> / <a href="../index.html">L1 · 小学</a> / 词语游戏</p>
 <h1>词语大冒险——L1 词语游戏</h1>
 <p class="progress">L1 · 小学 · 游戏 1 / 共 3 个 · 约 5–10 分钟 · 不用登录，不用安装</p>
 <p>6 个词，每个词 2 道题，答对一题得 10 分。不用登录，不用安装，大约 5–10 分钟。游戏给你一个词，你先猜意思，再选出用对这个词的句子。</p>
