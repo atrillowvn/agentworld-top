@@ -1,0 +1,503 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Build AgentWorld — Games from the Second Home | agentworld.top</title><meta name="description" content="Play the Second Home story: Word Adventure plus the new Second Home Builder game. No login, no install, works on mobile."><link rel="canonical" href="https://agentworld.top/game/"><link rel="alternate" hreflang="en" href="https://agentworld.top/game/"><link rel="alternate" hreflang="zh-CN" href="https://agentworld.top/cn/game/"><link rel="alternate" hreflang="x-default" href="https://agentworld.top/game/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta property="og:type" content="website"><meta property="og:title" content="Build AgentWorld — Games from the Second Home | agentworld.top"><meta property="og:description" content="Play the Second Home story: Word Adventure plus the new Second Home Builder game. No login, no install, works on mobile."><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:18px;line-height:1.85;color:#2b2118;background:#fff8ec}
+a{color:#0c5c3f}header{background:#fff3d6;color:#2b2118;padding:14px 0;border-bottom:3px solid #f4a261}header .w,main,footer .w{max-width:880px;margin:0 auto;padding:0 20px}
+header a{color:#2b2118;text-decoration:none}
+.brand-row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:22px;margin-right:4px;white-space:nowrap}.logo-mark{width:36px;height:36px;flex:none;border-radius:10px}.brand-name{display:flex;flex-direction:column;line-height:1.15}.pill .licon{width:18px;height:18px;vertical-align:-4px;margin-right:3px}.level-card .licon{width:26px;height:26px;vertical-align:-6px;margin-right:5px}
+.brand .tagline{display:block;font-size:13px;font-weight:600;color:#6b5a4a;line-height:1.3}
+.brand-row .lang{margin-left:auto;font-weight:700;white-space:nowrap}
+.brand-row .lang a{border:2px solid #e07856;border-radius:999px;padding:3px 10px;color:#e07856}.brand-row .lang a.on{background:#e07856;color:#fff;border-color:#e07856}
+.home-pill{display:inline-block;border:2px solid #e07856;border-radius:999px;padding:3px 12px;font-weight:700;font-size:15px;color:#e07856;background:#fff;white-space:nowrap}
+.level-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.level-pills a.pill{display:inline-block;background:#fff;border:2px solid #e07856;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;line-height:1.4;color:#2b2118;text-decoration:none;white-space:nowrap}
+.level-pills a.pill-l0{border-color:#e07856}.level-pills a.pill-l1{border-color:#219ebc}.level-pills a.pill-l2{border-color:#2a9d8f}.level-pills a.pill-l3{border-color:#f4a261}.level-pills a.pill-l4{border-color:#7b2cbf}.level-pills a.pill-l5{border-color:#e63946}
+.level-pills a.pill:hover{background:#fff8e7}
+@media(max-width:640px){.level-pills{gap:6px}.level-pills a.pill{padding:5px 11px;font-size:14px}.brand{font-size:20px}}
+main{padding:32px 20px 64px}.card{background:#fff;border:1px solid #dfe4d6;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 6px 20px rgba(20,32,26,.06)}
+.moved-note{background:#fff3d6;border:1px solid #f4a261;border-radius:12px;padding:12px 16px;margin:14px 0}
+h1{font-size:36px;line-height:1.25;margin:8px 0 14px;letter-spacing:-.01em}h2{font-size:26px;line-height:1.35;margin:32px 0 10px;padding-left:12px;border-left:5px solid #35a874}h3{font-size:21px;line-height:1.4;margin:22px 0 8px}
+p{margin:10px 0}.article-wrap{max-width:720px;margin:0 auto}.article-wrap p,.article-wrap li{font-size:18px;line-height:1.9}
+.pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
+.pain-grid a{display:block;background:#fff;border:1px solid #dfe4d6;border-radius:14px;padding:16px;text-decoration:none;color:#1d2620}
+.pain-grid a b{display:block;font-size:17px;margin-bottom:4px}.pain-grid a span{color:#54655a;font-size:15px;line-height:1.6}
+.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.levels a{display:block;background:#fff;border:1px solid #dfe4d6;border-radius:14px;padding:16px;text-decoration:none;color:#1d2620}
+.level-meta{display:block;margin-top:8px;font-size:14px;line-height:1.6;color:#54655a}
+.stats-strip{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.stat{flex:1 1 120px;background:#fff;border:2px solid #f4a261;color:#2b2118;border-radius:14px;padding:14px;text-align:center}.stat b{display:block;font-size:28px;line-height:1.2;color:#e07856}.stat span{font-size:14px;color:#6b5a4a}
+.stats-note{font-size:14px;color:#6b5a4a;margin:0 0 4px}
+.updates{background:#fff;border:2px solid #2a9d8f;border-radius:16px;padding:16px 18px;margin:18px 0}
+.updates h2{margin:0 0 8px}
+.updates ul{margin:0;padding-left:20px}
+.updates li{margin:8px 0;line-height:1.6}
+.upd-date{color:#6b5a4a;font-size:14px;white-space:nowrap}
+.tested-badge{display:inline-block;background:#eaf6ec;border:2px solid #2a9d8f;color:#0c5c3f;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:800;margin:10px 0 0}
+.tested-badge.draft{background:#fff8e7;border-color:#f4a261;color:#7a4a12}
+pre{background:#fff8e7;color:#2b2118;border:2px solid #f4a261;border-radius:12px;padding:14px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.6}
+.copy{float:right;background:#e07856;color:#fff;border:0;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer;font-size:14px}
+.warn{background:#fff6d6;border:1px solid #e8d488;border-radius:12px;padding:16px;margin:16px 0}
+.disc{font-size:14px;color:#54655a;border-top:1px solid #dfe4d6;padding-top:10px;margin-top:24px;line-height:1.7}
+.crumb{font-size:15px;color:#54655a}.crumb a{color:#54655a}
+ul,ol{padding-left:24px}li{margin:6px 0}footer{background:#2b2118;color:#e8dcc8;padding:24px 0;font-size:15px;line-height:1.7}
+footer a{color:#ffe066}.quiz button{display:block;width:100%;text-align:left;background:#fff;border:1px solid #dfe4d6;border-radius:12px;padding:13px;margin:8px 0;cursor:pointer;font-size:16px;line-height:1.6}
+#rp{position:fixed;top:0;left:0;height:5px;background:#e07856;width:0;z-index:9999}
+.readtime,.progress{font-size:15px;color:#54655a}
+.nextbox{background:linear-gradient(135deg,#ffe066,#f4a261);color:#2b2118;border:3px solid #2b2118;border-radius:16px;padding:20px;margin:26px 0;box-shadow:4px 4px 0 #2b2118}
+.nextbox a{color:#0c5c3f;font-weight:700;text-decoration:none;font-size:18px}
+.nextbox .back{font-size:15px}.nextbox .back a{color:#5a4632;font-weight:400}
+.comic{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.panel{background:#fff;border:1px solid #dfe4d6;border-radius:14px;padding:10px}
+.panel svg{width:100%;height:auto;display:block}
+.bubble{background:#eef7f0;border:1px solid #bcd8c6;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:15px;line-height:1.6}
+.tryit{background:#fffbe8;border:1px solid #e8d488;border-radius:12px;padding:16px;margin:16px 0}
+.game button{display:block;width:100%;text-align:left;background:#fff;border:1px solid #dfe4d6;border-radius:12px;padding:13px;margin:8px 0;cursor:pointer;font-size:16px}
+.game button:disabled{cursor:default;opacity:.75}
+.featured{background:#eef7f0;border:1px solid #bcd8c6;border-radius:14px;padding:16px;margin:16px 0}
+.answer-card{background:#eef7f0;border:1px solid #bcd8c6;border-left:6px solid #35a874;border-radius:14px;padding:18px;margin:16px 0;font-size:19px;line-height:1.85}
+.comic-chain{margin:20px 0}.comic-step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:2px solid #14201a;border-radius:18px;padding:16px;box-shadow:4px 4px 0 #14201a}
+.step-num{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#e8ff47;color:#14201a;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #14201a;margin-top:4px}
+.comic-step .panel{flex:0 0 200px;border:0;padding:0}.comic-step .panel svg{border:2px solid #14201a;border-radius:12px}
+.step-text{flex:1;font-size:18px;line-height:1.85;margin:0;padding-top:6px}
+.chain-arrow{text-align:center;font-size:26px;line-height:1.2;color:#35a874;margin:2px 0}
+.chain-arrow span{display:inline-block;background:#e8ff47;border:2px solid #14201a;border-radius:50%;width:38px;height:38px;line-height:34px}
+@media(max-width:640px){body{font-size:17px}.pain-grid,.levels{grid-template-columns:1fr}h1{font-size:28px}h2{font-size:23px}main{padding:22px 14px 52px}.comic{grid-template-columns:1fr}.comic-step{flex-direction:column}.comic-step .panel{flex:none;width:100%}.step-text{padding-top:0}}
+/* Comic-first story (L0 sample only, BOSS 2026-12-29): big panels first,
+   dialogue bubbles carry the story, text is auxiliary. */
+.comic-story{margin:22px 0}
+.story-panel{background:#fff;border:3px solid #14201a;border-radius:22px;padding:14px;margin:0 0 6px;box-shadow:6px 6px 0 #14201a}
+.story-panel svg{width:100%;height:auto;display:block;border-radius:14px}
+.story-panel img{width:100%;height:auto;display:block;border-radius:14px}
+.story-panel img.gen{max-width:520px;margin:0 auto}
+.story-panel.wide{padding:18px}
+.story-bubble{position:relative;background:#fff;border:2px solid #14201a;border-radius:16px;padding:14px 16px;margin:10px 4px 0;font-size:19px;line-height:1.7}
+.story-bubble:before{content:"";position:absolute;top:-12px;left:36px;border:7px solid transparent;border-bottom-color:#14201a}
+.story-bubble b{color:#0c5c3f}
+.story-bubble.dingding{background:#b7e4c7;border-color:#2a9d8f}
+.story-bubble.lele{background:#ffe066;border-color:#e07856}
+.story-caption{font-size:16px;color:#54655a;margin:8px 6px 0;line-height:1.7}
+.panel-num{display:inline-block;min-width:34px;height:34px;border-radius:50%;color:#fff;font-size:19px;font-weight:800;text-align:center;line-height:34px;border:2px solid #14201a;margin:0 8px 8px 0;vertical-align:middle}
+.story-arrow{text-align:center;font-size:30px;line-height:1;color:#35a874;margin:4px 0}
+.story-arrow span{display:inline-block;background:#e8ff47;border:2px solid #14201a;border-radius:50%;width:42px;height:42px;line-height:38px}
+@media(max-width:640px){.story-bubble{font-size:18px}.story-panel{padding:10px}}
+/* 好奇博士 format (BOSS 2026-12-29): big hook question in a bubble,
+   then the comic, then one plain-language takeaway line. */
+.hook-bubble{background:#e8ff47;border:3px solid #14201a;border-radius:22px;padding:18px 20px;margin:18px 0;font-size:24px;line-height:1.5;font-weight:800;box-shadow:6px 6px 0 #14201a}
+.hook-bubble small{display:block;font-size:15px;font-weight:700;color:#0c5c3f;margin-bottom:4px}
+.takeaway{background:#fff8e7;color:#2b2118;border:3px solid #f4a261;border-radius:16px;padding:18px 20px;margin:18px 0;font-size:20px;line-height:1.7}
+.takeaway b{color:#e07856}
+/* Warm hero banner (BOSS 2026-12-29: old dark banner did not match the watercolour comic) */
+.hero{display:flex;gap:20px;align-items:center;background:linear-gradient(135deg,#ffe9a8 0%,#ffd6a5 45%,#bde0fe 100%);border:3px solid #2b2118;border-radius:22px;padding:24px;margin:8px 0 20px;box-shadow:6px 6px 0 #2b2118}
+.hero-text{flex:1;min-width:0}
+.hero-kicker{font-size:15px;font-weight:800;color:#0c5c3f;margin:0 0 6px;letter-spacing:.02em}
+.hero h1{font-size:34px;margin:0 0 10px}
+.hero p{margin:8px 0}
+.hero-img{flex:0 0 220px;width:220px;height:auto;border-radius:16px;border:3px solid #fff;box-shadow:0 6px 18px rgba(43,33,24,.25)}
+.hero-img svg{width:100%;height:auto;display:block}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.btn{display:inline-block;border-radius:999px;padding:10px 18px;font-weight:800;text-decoration:none;font-size:16px;border:3px solid #2b2118}
+.btn-orange{background:#e07856;color:#fff}
+.btn-blue{background:#219ebc;color:#fff}
+.hero-note{font-size:14px;color:#5a4632}
+.check-card{background:#eaf6ec;border:2px solid #2a9d8f;border-radius:14px;padding:16px;margin:16px 0}
+.mistake-card{background:#fff0f0;border:2px solid #e63946;border-radius:14px;padding:16px;margin:16px 0}
+.level-card{border-top:6px solid #e07856}
+.art-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0}
+.art-card{display:block;background:#fff;border:1px solid #dfe4d6;border-radius:16px;overflow:hidden;text-decoration:none;color:#1d2620;box-shadow:0 4px 14px rgba(20,32,26,.05)}
+.art-card:hover{border-color:#f4a261}
+.art-thumb{display:block;aspect-ratio:16/11;background:#fff8e7;border-bottom:2px solid #f4a261;overflow:hidden;position:relative}
+.art-thumb svg,.art-thumb img{width:100%;height:100%;display:block}
+.art-thumb img{position:absolute;inset:0;object-fit:cover;background:#fff8e7}
+.art-body{display:block;padding:12px 14px 14px}
+.art-body b{display:block;font-size:17px;line-height:1.45;color:#1d2620}
+.art-body span{font-size:14px;color:#54655a}.art-scen{display:block;font-size:13px;color:#0c5c3f;font-weight:700;margin-top:4px}
+@media(max-width:640px){.art-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.hero{flex-direction:column;text-align:left}.hero-img{flex:none;width:200px}.hero h1{font-size:28px}}
+/* Second Home Builder game (v21, /game/): red-dwarf sky, 3x2 plot grid, big tap targets for mobile.
+   v21: no inline onclick anywhere — one delegated document listener (data-bg) survives the
+   preview template clone + innerHTML re-renders; every tap gives immediate feedback. */
+#builder{position:relative}
+#builder .bg-sky{background:linear-gradient(180deg,#2b1a2e 0%,#7a2e3d 55%,#e25822 100%);border-radius:12px;padding:10px 14px;margin:6px 0 4px;color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px}
+#builder .bg-sky .bg-sun{flex:none;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe066,#e25822 70%);box-shadow:0 0 14px 4px rgba(255,224,102,.8)}
+#builder .bg-status{background:#fffbe8;border:1px solid #e8d488;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:17px}
+#builder .bg-diff{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;font-size:15px;font-weight:700}
+#builder .bg-diff button{background:#fff;border:2px solid #dfe4d6;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:700;font-size:14px}
+#builder .bg-diff button.sel{background:#ffe066;border-color:#2b2118}
+#builder .bg-hint{font-size:16px;margin:8px 0}
+#builder .bg-pal{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#builder .bg-pal button{flex:1 1 130px;background:#fff;border:2px solid #f4a261;border-radius:999px;padding:9px 10px;cursor:pointer;font-weight:700;font-size:15px;line-height:1.4}
+#builder .bg-pal button.sel{background:#ffe066;border-color:#2b2118;box-shadow:0 0 0 3px rgba(255,224,102,.6)}
+#builder .bg-pal button.done{background:#eef7f0;border-color:#2a9d8f;color:#54655a}
+#builder .bg-pal button:disabled{cursor:default;opacity:.75}
+#builder .bg-msg{background:#fff3d6;border-left:4px solid #f4a261;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:16px}
+#builder .bg-log{background:#f4f8f2;border:1px solid #dfe4d6;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;line-height:1.6;color:#37473c}
+#builder .bg-log-t{font-weight:800;color:#1d2620}
+.builder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+#builder .bg-plot{min-height:110px;background:linear-gradient(180deg,#f7ead9,#e8c9a0);border:2px solid #c9a06a;border-radius:12px;padding:10px;cursor:pointer;font-size:16px;line-height:1.5}
+#builder .bg-plot.built{background:#eef7f0;border-color:#2a9d8f}
+#builder .bg-plot.blocked{background:#d8d2c4;border-color:#8a7a68;color:#6b5d4f;cursor:not-allowed}
+#builder .bg-plot.pulse{animation:bgpulse 1s infinite}
+#builder .bg-plot:disabled{cursor:default}
+#builder .bg-badge{display:inline-block;background:#ffe066;border-radius:999px;padding:1px 8px;font-size:13px;font-weight:700;margin-top:4px}
+#builder .bg-win{background:#eaf6ec;border:2px solid #2a9d8f;border-radius:14px;padding:16px;margin:14px 0}
+#builder .bg-stars{font-size:30px;letter-spacing:6px;color:#e07856;margin:6px 0}
+#builder .bg-restart{background:#e07856;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:16px}
+#builder .bg-restart.bg-novel{background:#219ebc}
+#builder .bg-float{position:absolute;top:8px;right:16px;font-size:22px;font-weight:800;z-index:5;pointer-events:none;animation:bgfloat 1s forwards}
+#builder .bg-float.good{color:#0c5c3f}
+#builder .bg-float.bad{color:#c0392b}
+#builder.bg-shake{animation:bgshake .4s}
+@keyframes bgfloat{to{opacity:0;transform:translateY(-34px)}}
+@keyframes bgshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes bgpulse{50%{border-color:#e07856;box-shadow:0 0 0 4px rgba(255,224,102,.85)}}
+@media(max-width:640px){.builder-grid{grid-template-columns:repeat(2,1fr)}#builder .bg-plot{min-height:100px}}
+/* Ad carousel v22 (BOSS 2026-12-30): AdSense standard slots.
+   Billboard 970x250 desktop / 320x100 mobile (hub); Large Rectangle
+   336x280 desktop / 300x250 mobile (article-end, L5 level) — the two
+   mobile sizes are the same ratios as the desktop ones for the rect
+   (1.2) and a centre slice for the billboard (3.2:1 vs 3.88:1, text
+   lives in the central safe zone, see ads.py). One slide visible at
+   a time; dots + arrows; auto-rotate is driven by CAROUSEL_JS. */
+.ad-carousel{margin:20px 0}
+.ad-carousel .ad-title{font-size:20px;margin:0 0 10px;padding-left:12px;border-left:5px solid #e07856}
+.ad-viewport{position:relative;border:3px solid #2b2118;border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 #2b2118;background:#fff8e7}
+.ad-billboard .ad-viewport{aspect-ratio:970/250}
+.ad-rect .ad-viewport{aspect-ratio:336/280;max-width:336px;margin:0 auto}
+.ad-slide{display:none;width:100%;height:100%;text-decoration:none}
+.ad-slide.on{display:block}
+.ad-slide svg{width:100%;height:100%;display:block}
+.ad-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:38px;height:38px;border-radius:50%;background:#fff;border:2px solid #2b2118;color:#2b2118;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.ad-prev{left:8px}.ad-next{right:8px}
+.ad-arrow:focus-visible,.ad-dots button:focus-visible{outline:3px solid #219ebc;outline-offset:2px}
+.ad-dots{display:flex;gap:8px;justify-content:center;margin:10px 0 0}
+.ad-dots button{width:12px;height:12px;border-radius:50%;border:2px solid #2b2118;background:#fff;cursor:pointer;padding:0}
+.ad-dots button.on{background:#e07856}
+.ad-note{min-height:22px;font-size:14px;color:#0c5c3f;font-weight:700;text-align:center;margin:6px 0 0}
+.ad-label{font-size:13px;color:#6b5a4a;text-align:center;margin:2px 0 0;line-height:1.6}
+@media(max-width:640px){.ad-billboard .ad-viewport{aspect-ratio:320/100}.ad-arrow{width:32px;height:32px;font-size:18px}}</style></head><body><header><div class="w"><div class="brand-row"><a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#fff8e7" stroke="#f4a261" stroke-width="2"/><rect x="12" y="7" width="24" height="30" rx="5" fill="#219ebc"/><rect x="16" y="11" width="16" height="19" rx="2" fill="#ffffff"/><path d="M24 14l1.5 4.5L30 20l-4.5 1.5L24 26l-1.5-4.5L18 20l4.5-1.5z" fill="#e07856"/><circle cx="24" cy="33.5" r="1.6" fill="#ffe066"/><path d="M11 43q13-5 26 0" fill="none" stroke="#e07856" stroke-width="2.5" stroke-linecap="round"/></svg><span class="brand-name">AgentWorld<span class="tagline">How to Use AI</span></span></a><span><a class="home-pill" href="../index.html">Home</a> <span class="lang"><a class="on" href="#">EN</a> <a href="../cn/game/index.html">中文</a></span></span></div><nav class="level-pills"><a class="pill pill-l0" href="../l0/index.html"><svg class="licon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#e07856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="5"/><path d="M8 20l3.5-4"/><text x="12" y="13.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#e07856" stroke="none">?</text></svg> L0 · Kindergarten</a><a class="pill pill-l1" href="../l1/index.html"><svg class="licon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#219ebc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M3.5 7l8.5 5.5L20.5 7"/><path d="M7 20.5l1.5-3.5"/></svg> L1 · Elementary</a><a class="pill pill-l2" href="../l2/index.html"><svg class="licon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="9" height="9" rx="2.5"/><path d="M7 5V3"/><circle cx="5.5" cy="9" r="0.7" fill="#2a9d8f" stroke="none"/><circle cx="8.5" cy="9" r="0.7" fill="#2a9d8f" stroke="none"/><path d="M5.5 11.5h3"/><path d="M14.5 7h6M14.5 11h6M14.5 15h6"/><path d="M13 7l1 1 1.5-1.5"/></svg> L2 · Middle</a><a class="pill pill-l3" href="../l3/index.html"><svg class="licon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#f4a261" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="3"/><path d="M4.2 10.8l2.2 1.2-2.2 1.2z" fill="#f4a261" stroke="none"/><rect x="10.5" y="9" width="5" height="6" rx="1.5"/><path d="M8 12h2.5M15.5 12h1.5"/><circle cx="20" cy="12" r="2.5"/><path d="M19.2 11l1.8 1-1.8 1"/></svg> L3 · High</a><a class="pill pill-l4" href="../l4/index.html"><svg class="licon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#7b2cbf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="12" rx="3"/><path d="M9 3.5V2"/><circle cx="6.5" cy="8" r="0.7" fill="#7b2cbf" stroke="none"/><circle cx="11.5" cy="8" r="0.7" fill="#7b2cbf" stroke="none"/><path d="M6.5 12h5"/><circle cx="18" cy="18" r="4.5" fill="#ffffff"/><path d="M18 15.5V18l1.8 1.2"/></svg> L4 · University</a><a class="pill pill-l5" href="../l5/index.html"><svg class="licon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#e63946" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5L5 5h14l1.5 4.5"/><path d="M4 9.5a2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0"/><path d="M5.5 11.5V20h13v-8.5"/><path d="M10 20v-4.5h4V20"/><circle cx="18.5" cy="4.5" r="3" fill="#ffe066"/><text x="18.5" y="6.2" text-anchor="middle" font-size="4.5" font-weight="800" fill="#e63946" stroke="none">$</text></svg> L5 · Society</a></nav></div></header><main><p class="crumb"><a href="../index.html">Home</a> / Games</p><h1>Build AgentWorld — Games from the Second Home</h1><p class="progress">Play in your browser · no login, no install · works on mobile</p><p>The novel tells the story of the second home. These games let you play it. You are Dingding, the Agent who arrived first — and the settlement is yours to build.</p><h2>Game 1: Word Adventure</h2><div class="card"><p><b>Word Adventure</b> — the L1 word game: guess meanings, pick the right sentence, score points. 6 words, 12 questions, 10 points each.</p><p><a href="../l1/game-word/index.html">Play Word Adventure →</a></p></div><h2>Game 2: Second Home Builder</h2><p>Build the settlement on Proxima Centauri b, one building at a time. Pick a difficulty — Easy (120 energy), Normal (100) or Hard (80) — then build all 6: Shelter, Water, Power, Farm, School, Beacon. The right building in the right order costs 10 energy; the wrong order costs 25. And order is a real puzzle now: Water stays dry until Power is built, the Farm stays thirsty until Water runs, the School waits for the Farm and Power, and the Beacon stays locked until the other 5 are up. After your 2nd and 4th buildings, something happens — a solar flare or a dust storm. Light the beacon to win, and earn up to 3 stars.</p><p><b>What you practise:</b> the L2 skill — do tasks in a row, in the right order. A checklist that never forgets is how Agents build a world.</p><div class="card"><div id="builder"></div></div><script>
+var BG_UI = {"energy": "Energy: {e}", "time": "Time: {t}", "built": "Built: {n} of 6", "skyLabel": "Proxima Centauri b — under the red dwarf sun", "diffLabel": "Difficulty:", "easy": "Easy", "normal": "Normal", "hard": "Hard", "pick": "Step 1: tap a building below. Step 2: tap a glowing plot to build it there. Right order: Shelter, Water, Power, Farm, School, Beacon.", "picked": "Picked: {b} — now tap a glowing plot!", "nextTag": "next", "cost": "{c} energy", "plot": "Empty plot {n}", "blockedPlot": "Plot {n} — dust storm!", "lockedBeacon": "build the other 5 first", "goodPick": "Good choice: {b} is next (10 energy). Now tap a glowing plot.", "badPick": "{b} is not next — it costs {c} energy, not 10. It may also sit idle until its power or water arrives.", "noPick": "Pick a building first — tap one above, then tap a glowing plot.", "noEnergy": "Not enough energy: that costs {c}, you have {e}. Restart to try again.", "placed": "{b} built and running. Well done — that was the right order.", "placedWaiting": "{b} built, but it is waiting — its power or water is not ready yet.", "placedCostly": "{b} built, but out of order — it cost {c} energy.", "running1": "Water is running now — Power is on, the ice is melting!", "running3": "The Farm is growing now — Water is running, the garden is green!", "running4": "The School opens now — the Farm feeds it and Power lights it!", "running0": "Shelter is warm and ready.", "running2": "Power is on — the solar panels are working!", "running5": "The Beacon is lit!", "flareHit": "Solar flare! No solar panels yet — the settlement loses 10 energy.", "flareShield": "Solar flare! The solar panels shield the settlement. No damage.", "stormHit": "Dust storm! Plot {n} is blocked for one turn.", "stormClear": "The dust clears from plot {n}.", "blockedMsg": "Plot {n} is blocked by the dust storm. Pick another plot.", "outOfEnergy": "Out of energy! You have less than 10 left and cannot build any more. Press Restart and build in order this time.", "winLog": "The Beacon is lit — AgentWorld is calling Earth!", "winTitle": "The beacon is lit — AgentWorld signals Earth!", "winBody": "All 6 buildings are up, and the beacon is calling home. Score: {s} (energy left {e} plus a time bonus). Time: {t}. You are Dingding, and the second home is ready.", "overTitle": "Out of energy", "overBody": "The settlement ran out of energy before the beacon was built. Build in order next time — each building in order costs only 10.", "restart": "Restart the game", "playAgain": "Play again", "readNovel": "Read Chapter 1 of the novel", "novelUrl": "../novel/chapter-1/", "logTitle": "Settlement log:", "badgeDry": "dry — needs Power", "badgeThirsty": "thirsty — needs Water", "badgeWaiting": "waiting — needs Farm + Power"};
+var BG_BUILDINGS = [["Shelter", "A warm dome to sleep in", "M12 20 L28 8 L44 20 Z"], ["Water", "Melted ice, filtered twice", "M28 8 C36 20 44 26 44 36 A16 16 0 1 1 12 36 C12 26 20 20 28 8 Z"], ["Power", "Solar panels under the red sun", "M30 6 L16 30 L26 30 L22 50 L40 26 L30 26 Z"], ["Farm", "A garden under glass", "M28 44 C12 34 12 14 28 8 C44 14 44 34 28 44 Z"], ["School", "A classroom for the children to come", "M10 12 L46 12 L46 44 L10 44 Z"], ["Beacon", "A light that says: we are here", "M28 10 A20 20 0 1 1 28 46 A20 20 0 1 1 28 10 Z"]];
+var BG_ORDER = [0,1,2,3,4,5];
+var BG_DEPS = {1:[2],3:[1],4:[3,2],5:[0,1,2,3,4]};
+var BG_DIFFS = {easy:120, normal:100, hard:80};
+var bgBuilt = [null,null,null,null,null,null];
+var bgSelected = -1;
+var bgDiff = 'normal';
+var bgEnergy = 100;
+var bgMoves = 0;
+var bgStarted = false;
+var bgStartMs = 0;
+var bgTimer = null;
+var bgWon = false;
+var bgOver = false;
+var bgMsg = '';
+var bgLog = [];
+var bgBlocked = -1;
+var bgWaste = false;
+var bgEventsDone = {};
+function bgIcon(i, size){
+  var s = size || 40;
+  return '<svg viewBox="0 0 56 56" width="' + s + '" height="' + s + '" aria-hidden="true"><path d="' + BG_BUILDINGS[i][2] + '" fill="#e07856" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/></svg>';
+}
+function bgIsBuilt(i){
+  for (var p = 0; p < 6; p++) { if (bgBuilt[p] === i) return true; }
+  return false;
+}
+function bgDepsMet(i){
+  var d = BG_DEPS[i] || [];
+  for (var k = 0; k < d.length; k++) { if (!bgIsBuilt(d[k])) return false; }
+  return true;
+}
+function bgNext(){
+  for (var k = 0; k < BG_ORDER.length; k++) {
+    if (!bgIsBuilt(BG_ORDER[k])) return BG_ORDER[k];
+  }
+  return -1;
+}
+function bgCost(i){ return (i === bgNext()) ? 10 : 25; }
+function bgTimeStr(){
+  if (!bgStarted) return '0:00';
+  var s = Math.floor((Date.now() - bgStartMs) / 1000);
+  return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+}
+function bgScore(){
+  if (!bgWon) return 0;
+  var s = Math.floor((Date.now() - bgStartMs) / 1000);
+  var bonus = (s <= 60) ? 50 : (s <= 120) ? 25 : 0;
+  return bgEnergy + bonus;
+}
+function bgStars(){
+  if (!bgWon) return '';
+  var start = BG_DIFFS[bgDiff];
+  var st = !bgWaste ? 3 : (bgEnergy >= start * 0.25 ? 2 : 1);
+  var out = '';
+  for (var k = 0; k < 3; k++) out += (k < st) ? '\u2605' : '\u2606';
+  return out;
+}
+function bgLogAdd(text){
+  bgLog.unshift(text);
+  if (bgLog.length > 3) bgLog.length = 3;
+}
+function bgFloat(text, good){
+  var box = document.getElementById('builder');
+  if (!box) return;
+  var el = document.createElement('span');
+  el.className = 'bg-float ' + (good ? 'good' : 'bad');
+  el.textContent = text;
+  box.appendChild(el);
+  setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 1100);
+}
+function bgShake(){
+  var box = document.getElementById('builder');
+  if (!box) return;
+  box.classList.remove('bg-shake');
+  void box.offsetWidth;
+  box.classList.add('bg-shake');
+  setTimeout(function(){ box.classList.remove('bg-shake'); }, 450);
+}
+function bgBadge(i){
+  if (bgDepsMet(i)) return '';
+  if (i === 1) return '<span class="bg-badge">' + BG_UI.badgeDry + '</span>';
+  if (i === 3) return '<span class="bg-badge">' + BG_UI.badgeThirsty + '</span>';
+  if (i === 4) return '<span class="bg-badge">' + BG_UI.badgeWaiting + '</span>';
+  return '';
+}
+function bgRender(){
+  var box = document.getElementById('builder');
+  if (!box) return;
+  var next = bgNext();
+  var h = '<div class="bg-sky"><span class="bg-sun"></span><span>' + BG_UI.skyLabel + '</span></div>';
+  h += '<div class="bg-status">' + BG_UI.energy.replace('{e}', bgEnergy)
+    + ' · ' + BG_UI.time.replace('{t}', '<span id="bg-time">' + bgTimeStr() + '</span>')
+    + ' · ' + BG_UI.built.replace('{n}', bgMoves) + '</div>';
+  h += '<div class="bg-diff"><span>' + BG_UI.diffLabel + '</span>';
+  var ds = ['easy', 'normal', 'hard'];
+  for (var di = 0; di < 3; di++) {
+    var d = ds[di];
+    h += '<button type="button" data-bg="diff:' + d + '" class="' + (bgDiff === d ? 'sel' : '') + '">' + BG_UI[d] + ' (' + BG_DIFFS[d] + ')</button>';
+  }
+  h += '</div>';
+  var hint = (bgSelected >= 0)
+    ? BG_UI.picked.replace('{b}', BG_BUILDINGS[bgSelected][0])
+    : BG_UI.pick;
+  h += '<p class="bg-hint"><strong>' + hint + '</strong></p>';
+  h += '<div class="bg-pal">';
+  for (var i = 0; i < 6; i++) {
+    var isBuilt = bgIsBuilt(i);
+    var locked = (i === 5 && !bgDepsMet(5));
+    var cls = isBuilt ? 'done' : (bgSelected === i ? 'sel' : '');
+    var tag = isBuilt ? ' \u2713' : (locked ? '' : (i === next ? ' \u2190 ' + BG_UI.nextTag : ''));
+    var cost = locked ? '' : ' (' + BG_UI.cost.replace('{c}', bgCost(i)) + ')';
+    var label = BG_BUILDINGS[i][0] + tag + cost;
+    if (locked) label = BG_BUILDINGS[i][0] + ' (' + BG_UI.lockedBeacon + ')';
+    h += '<button type="button" data-bg="sel:' + i + '" class="' + cls + '" ' + ((isBuilt || locked || bgWon || bgOver) ? 'disabled' : '') + '>' + label + '</button>';
+  }
+  h += '</div>';
+  if (bgMsg) h += '<p class="bg-msg"><strong>' + bgMsg + '</strong></p>';
+  if (bgLog.length) {
+    h += '<div class="bg-log"><div class="bg-log-t">' + BG_UI.logTitle + '</div>';
+    for (var li = 0; li < bgLog.length; li++) h += '<div>' + bgLog[li] + '</div>';
+    h += '</div>';
+  }
+  h += '<div class="builder-grid">';
+  for (var p2 = 0; p2 < 6; p2++) {
+    var b = bgBuilt[p2];
+    var cls2 = 'bg-plot';
+    if (b !== null) cls2 += ' built';
+    if (p2 === bgBlocked) cls2 += ' blocked';
+    if (bgSelected >= 0 && b === null && p2 !== bgBlocked) cls2 += ' pulse';
+    var inner;
+    if (p2 === bgBlocked) {
+      inner = '<strong>' + BG_UI.blockedPlot.replace('{n}', p2 + 1) + '</strong>';
+    } else if (b === null) {
+      inner = BG_UI.plot.replace('{n}', p2 + 1);
+    } else {
+      inner = bgIcon(b, 56) + '<br><strong>' + BG_BUILDINGS[b][0] + '</strong><br>' + bgBadge(b);
+    }
+    h += '<button type="button" data-bg="place:' + p2 + '" class="' + cls2 + '" ' + ((b !== null || bgWon || bgOver) ? 'disabled' : '') + '>' + inner + '</button>';
+  }
+  h += '</div>';
+  if (bgWon) {
+    h += '<div class="bg-win"><h3>' + BG_UI.winTitle + '</h3>'
+      + '<div class="bg-stars">' + bgStars() + '</div>'
+      + '<p>' + BG_UI.winBody.replace('{s}', bgScore()).replace('{t}', bgTimeStr()).replace('{e}', bgEnergy) + '</p>'
+      + '<p><button type="button" class="bg-restart" data-bg="restart">' + BG_UI.playAgain + '</button> '
+      + '<button type="button" class="bg-restart bg-novel" data-bg="novel">' + BG_UI.readNovel + '</button></p></div>';
+  } else if (bgOver) {
+    h += '<div class="bg-win"><h3>' + BG_UI.overTitle + '</h3><p>' + BG_UI.overBody + '</p>'
+      + '<p><button type="button" class="bg-restart" data-bg="restart">' + BG_UI.restart + '</button></p></div>';
+  } else {
+    h += '<p><button type="button" class="bg-restart" data-bg="restart">' + BG_UI.restart + '</button></p>';
+  }
+  box.innerHTML = h;
+}
+function bgTick(){
+  var t = document.getElementById('bg-time');
+  if (t) t.textContent = bgTimeStr();
+}
+function bgSelect(i){
+  if (bgWon || bgOver) return;
+  if (bgIsBuilt(i)) return;
+  if (i === 5 && !bgDepsMet(5)) return;
+  bgSelected = i;
+  bgMsg = (i === bgNext()) ? BG_UI.goodPick.replace('{b}', BG_BUILDINGS[i][0]) : BG_UI.badPick.replace('{b}', BG_BUILDINGS[i][0]).replace('{c}', bgCost(i));
+  bgRender();
+}
+function bgPlace(p){
+  if (bgWon || bgOver) return;
+  if (bgBuilt[p] !== null) return;
+  if (p === bgBlocked) { bgMsg = BG_UI.blockedMsg.replace('{n}', p + 1); bgRender(); return; }
+  if (bgSelected < 0) { bgMsg = BG_UI.noPick; bgRender(); return; }
+  var i = bgSelected;
+  var cost = bgCost(i);
+  if (bgEnergy < cost) { bgMsg = BG_UI.noEnergy.replace('{c}', cost).replace('{e}', bgEnergy); bgRender(); return; }
+  if (!bgStarted) { bgStarted = true; bgStartMs = Date.now(); bgTimer = setInterval(bgTick, 1000); }
+  var wasBlocked = bgBlocked;
+  bgEnergy -= cost;
+  if (cost !== 10) bgWaste = true;
+  bgBuilt[p] = i;
+  bgMoves += 1;
+  bgSelected = -1;
+  bgFloat((cost === 10 ? '+10' : '-' + cost), cost === 10);
+  if (cost !== 10) bgShake();
+  var depsNow = bgDepsMet(i);
+  if (bgMoves === 6) {
+    bgWon = true;
+    if (bgTimer) { clearInterval(bgTimer); bgTimer = null; }
+    bgMsg = '';
+    bgLogAdd(BG_UI.winLog);
+  } else {
+    bgMsg = depsNow
+      ? BG_UI.placed.replace('{b}', BG_BUILDINGS[i][0])
+      : BG_UI.placedWaiting.replace('{b}', BG_BUILDINGS[i][0]);
+    if (cost !== 10) bgMsg = BG_UI.placedCostly.replace('{b}', BG_BUILDINGS[i][0]).replace('{c}', cost);
+    if (bgEnergy < 10) { bgOver = true; bgMsg = BG_UI.outOfEnergy; if (bgTimer) { clearInterval(bgTimer); bgTimer = null; } }
+  }
+  for (var k = 0; k < 6; k++) {
+    if (bgIsBuilt(k) && bgDepsMet(k)) {
+      var key = 'run' + k;
+      if (!bgEventsDone[key]) { bgEventsDone[key] = true; bgLogAdd(BG_UI['running' + k].replace('{b}', BG_BUILDINGS[k][0])); }
+    }
+  }
+  if (wasBlocked >= 0) { bgBlocked = -1; bgLogAdd(BG_UI.stormClear.replace('{n}', wasBlocked + 1)); }
+  if (!bgWon && !bgOver && (bgMoves === 2 || bgMoves === 4) && !bgEventsDone['ev' + bgMoves]) {
+    bgEventsDone['ev' + bgMoves] = true;
+    bgEvent();
+  }
+  bgRender();
+}
+function bgEvent(){
+  if (Math.random() < 0.5) {
+    if (bgIsBuilt(2)) {
+      bgLogAdd(BG_UI.flareShield);
+    } else {
+      bgEnergy -= 10;
+      bgWaste = true;
+      bgFloat('-10', false);
+      bgLogAdd(BG_UI.flareHit);
+      if (bgEnergy < 10 && bgMoves < 6) { bgOver = true; bgMsg = BG_UI.outOfEnergy; if (bgTimer) { clearInterval(bgTimer); bgTimer = null; } }
+    }
+  } else {
+    var empty = [];
+    for (var p = 0; p < 6; p++) { if (bgBuilt[p] === null) empty.push(p); }
+    if (empty.length) {
+      bgBlocked = empty[Math.floor(Math.random() * empty.length)];
+      bgLogAdd(BG_UI.stormHit.replace('{n}', bgBlocked + 1));
+    }
+  }
+}
+function bgRestart(diff){
+  if (diff) bgDiff = diff;
+  bgBuilt = [null,null,null,null,null,null];
+  bgSelected = -1; bgEnergy = BG_DIFFS[bgDiff]; bgMoves = 0;
+  bgStarted = false; bgStartMs = 0; bgWon = false; bgOver = false; bgMsg = '';
+  bgLog = []; bgBlocked = -1; bgWaste = false; bgEventsDone = {};
+  if (bgTimer) { clearInterval(bgTimer); bgTimer = null; }
+  bgRender();
+}
+function bgClick(e){
+  if (!e.target || !e.target.closest) return;
+  var t = e.target.closest('[data-bg]');
+  if (!t) return;
+  var a = t.getAttribute('data-bg');
+  if (!a) return;
+  var parts = a.split(':');
+  var act = parts[0];
+  if (act === 'sel') { bgSelect(parseInt(parts[1], 10)); }
+  else if (act === 'place') { bgPlace(parseInt(parts[1], 10)); }
+  else if (act === 'restart') { bgRestart(); }
+  else if (act === 'diff') { bgRestart(parts[1]); }
+  else if (act === 'novel') {
+    var url = BG_UI.novelUrl;
+    if (url.indexOf('#/') === 0 && typeof window.navigate === 'function') { window.navigate(url.slice(2)); }
+    else { window.location.href = url; }
+  }
+}
+if (!window.__bgDelegated) { document.addEventListener('click', bgClick); window.__bgDelegated = true; }
+function initBuilderGame(){ bgRestart(); }
+if (true && document.getElementById('builder')) { bgRender(); }
+</script><h2>Games coming soon</h2><ul><li><b>Star Sail Navigator</b> — steer the light sail across 4.24 light-years: keep the sail on course, dodge the dust, and arrive on time.</li><li><b>First Contact Translator</b> — the settlers speak in pictures and numbers. Translate their messages before the radio window closes.</li><li><b>Settlement Market</b> — run a stall in the market square: price your goods, serve your customers, and earn the first credit.</li></ul><p><b>Next:</b> <a href="../novel/index.html">Read the novel: AgentWorld, The Second Home →</a> · <a href="../second-home/index.html">Back to the prologue: The Second Home</a></p><p class="disc">#ad — Affiliate disclosure: some tool slots on this site are affiliate placements. If you buy through an affiliate link, we may earn a commission at no extra cost to you. Tool slots marked "affiliate link not yet connected" have no affiliate link yet — no commission is earned from them.</p></main><footer><div class="w"><a href="../about/index.html">About</a> · <a href="../contact/index.html">Contact</a> · <a href="../disclosure/index.html">Affiliate Disclosure</a><br>Some tool slots on this site are affiliate placements, marked #ad or "affiliate link not yet connected". A trading BOT only sends alerts — it never places orders, and this site never promises returns.<br>© 2026 agentworld.top · Content as of 2026-12-28; Agent content is reviewed monthly.</div></footer><div id="rp"></div><script>window.addEventListener("scroll",function(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;document.getElementById("rp").style.width=(m>0?h.scrollTop/m*100:0)+"%";});</script><script>
+var AD_ROTATE_MS = 5000;
+function adShow(car, i){
+  var slides = car.querySelectorAll('.ad-slide');
+  var dots = car.querySelectorAll('[data-ad-dot]');
+  if (!slides.length) return;
+  i = ((i % slides.length) + slides.length) % slides.length;
+  for (var k = 0; k < slides.length; k++){
+    slides[k].classList.toggle('on', k === i);
+    slides[k].setAttribute('aria-hidden', k === i ? 'false' : 'true');
+    if (dots[k]){ dots[k].classList.toggle('on', k === i); dots[k].setAttribute('aria-current', k === i ? 'true' : 'false'); }
+  }
+  car.setAttribute('data-ad-index', String(i));
+}
+function adCurrent(car){ return parseInt(car.getAttribute('data-ad-index') || '0', 10); }
+function adStop(car){ if (car._adTimer){ clearInterval(car._adTimer); car._adTimer = null; } }
+function adStart(car){
+  adStop(car);
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (car.querySelectorAll('.ad-slide').length < 2) return;
+  car._adTimer = setInterval(function(){ adShow(car, adCurrent(car) + 1); }, AD_ROTATE_MS);
+}
+function adNote(car, msg){ var n = car.querySelector('.ad-note'); if (n) n.textContent = msg; }
+function adClick(e){
+  if (!e.target || !e.target.closest) return;
+  var t = e.target.closest('[data-ad-dot],[data-ad-prev],[data-ad-next],a.ad-slide');
+  if (!t) return;
+  var car = t.closest('.ad-carousel');
+  if (!car) return;
+  if (t.hasAttribute('data-ad-dot')){ adShow(car, parseInt(t.getAttribute('data-ad-dot'), 10)); adStart(car); return; }
+  if (t.hasAttribute('data-ad-prev')){ adShow(car, adCurrent(car) - 1); adStart(car); return; }
+  if (t.hasAttribute('data-ad-next')){ adShow(car, adCurrent(car) + 1); adStart(car); return; }
+  if (t.getAttribute('data-placeholder') === '1'){
+    e.preventDefault();
+    adNote(car, t.getAttribute('data-ad-msg') || '');
+    return;
+  }
+}
+if (!window.__adDelegated){ document.addEventListener('click', adClick); window.__adDelegated = true; }
+function initAdCarousels(){
+  if (!window.__adCars) window.__adCars = [];
+  window.__adCars = window.__adCars.filter(function(c){ if (document.contains(c)) return true; adStop(c); return false; });
+  var cars = document.querySelectorAll('.ad-carousel');
+  for (var i = 0; i < cars.length; i++){
+    var car = cars[i];
+    if (car.getAttribute('data-ad-init') === '1') continue;
+    car.setAttribute('data-ad-init', '1');
+    window.__adCars.push(car);
+    var slides = car.querySelectorAll('.ad-slide');
+    var on = car.querySelector('.ad-slide.on');
+    var idx = 0;
+    for (var k = 0; k < slides.length; k++){ if (slides[k] === on) idx = k; }
+    car.setAttribute('data-ad-index', String(idx));
+    car.addEventListener('mouseenter', function(){ adStop(this); });
+    car.addEventListener('mouseleave', function(){ adStart(this); });
+    var sx = 0, sy = 0;
+    car.addEventListener('touchstart', function(ev){ adStop(this); var t0 = ev.touches[0]; sx = t0.clientX; sy = t0.clientY; }, {passive: true});
+    car.addEventListener('touchend', function(ev){
+      var t0 = ev.changedTouches[0];
+      var dx = t0.clientX - sx, dy = t0.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){ adShow(this, adCurrent(this) + (dx < 0 ? 1 : -1)); }
+      var self = this;
+      setTimeout(function(){ adStart(self); }, 6000);
+    }, {passive: true});
+    adStart(car);
+  }
+}
+initAdCarousels();
+</script></body></html>
