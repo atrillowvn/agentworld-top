@@ -1,0 +1,9 @@
+# Workers static assets: exclude from deploy (gitignore syntax).
+# .git MUST be listed: Workers does not auto-exclude it like Pages does;
+# the 37.1 MiB .git pack broke the 2026-12-31 hub deploy (25 MiB limit).
+.git
+.wrangler
+node_modules
+.DS_Store
+assets/comic-a1-raw/
+*.json
